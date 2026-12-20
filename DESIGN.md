@@ -151,7 +151,7 @@ Process steps are a connected sequence: 2.75rem mono numerals joined by a hairli
 Native `details` rows with hairline separators and a rotating chevron.
 
 ### Signature: Dyno chart
-Decorative before/after SVG curves drawn on load behind the hero (`aria-hidden`), muted, no numeric claims.
+Borderless decorative Three.js calibration map island on the right of the hero (`aria-hidden`), no numeric claims, static frame under reduced motion, SVG fallback without WebGL.
 
 ## Do's and Don'ts
 ### Do:

@@ -21,7 +21,7 @@ export const siteConfig = {
 export const phoneHref = `tel:${siteConfig.phone.replace(/[^\d+]/g, '')}`;
 
 export const mainNav: { href: string; label: string; match?: string[] }[] = [
-  { href: '/chip-tyuning/', label: 'Чип-тюнинг' },
+  { href: '/chip-tuning/', label: 'Чип-тюнинг' },
   {
     href: '/diagnostika-egr/',
     label: 'DPF / EGR / AdBlue',
@@ -34,8 +34,6 @@ export const mainNav: { href: string; label: string; match?: string[] }[] = [
 ];
 
 export const footerNav = [
-  { href: '/chip-tyuning-dizel/', label: 'Дизель' },
-  { href: '/chip-tyuning-benzin/', label: 'Бензин' },
   { href: '/problemy-dpf-fap/', label: 'DPF/FAP' },
   { href: '/diagnostika-adblue-scr/', label: 'AdBlue/SCR' },
 ];

@@ -9,31 +9,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import type { FaqItem } from '../data/services';
 import { breadcrumbSchema, serviceSchema } from '../lib/schema';
 
-const powerCards = [
+const serviceCards = [
   {
-    slug: 'chip-tyuning',
+    slug: 'chip-tuning',
     kind: 'ecu',
     label: 'ЭБУ',
     title: 'Чип-тюнинг',
     description: 'Диагностика, резервная копия прошивки и калибровка ЭБУ под ваш автомобиль и задачу.'
   },
-  {
-    slug: 'chip-tyuning-dizel',
-    kind: 'diesel',
-    label: 'ДИЗЕЛЬ',
-    title: 'Дизельные двигатели',
-    description: 'Настройка отклика и тяги дизеля с учетом состояния мотора и ресурса узлов.'
-  },
-  {
-    slug: 'chip-tyuning-benzin',
-    kind: 'petrol',
-    label: 'БЕНЗИН',
-    title: 'Бензиновые двигатели',
-    description: 'Настройка отклика и тяги бензинового мотора с учетом его состояния и качества топлива.'
-  }
-] as const;
-
-const ecologyCards = [
   {
     slug: 'problemy-dpf-fap',
     kind: 'dpf',
@@ -167,12 +150,12 @@ const dateFormat = new Intl.DateTimeFormat(['ru-BY', 'ru'], { dateStyle: 'long' 
       <div class="section-head reveal">
         <div>
           <p class="eyebrow">Услуги</p>
-          <h2 id="services-title" class="h-section mt-4">Настройка мощности</h2>
+          <h2 id="services-title" class="h-section mt-4">Чип-тюнинг и диагностика DPF, EGR, AdBlue</h2>
         </div>
-        <p class="lead">Выберите тип двигателя или начните с общей страницы про чип-тюнинг.</p>
+        <p class="lead">Сначала проверяем автомобиль, затем выбираем сценарий: настройку ЭБУ, обслуживание или ремонт систем.</p>
       </div>
-      <div class="cells reveal md:grid-cols-3" style="--i:1">
-        {powerCards.map((card) => (
+      <div class="cells reveal md:grid-cols-2 lg:grid-cols-4" style="--i:1">
+        {serviceCards.map((card) => (
           <a class="cell cell--link !p-0" href={`/${card.slug}/`}>
             <ServiceGlyph kind={card.kind} label={card.label} />
             <div class="flex flex-1 flex-col p-5">
@@ -186,30 +169,7 @@ const dateFormat = new Intl.DateTimeFormat(['ru-BY', 'ru'], { dateStyle: 'long' 
     </div>
   </section>
 
-  <section class="section section--tint" aria-labelledby="ecology-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <h2 id="ecology-title" class="h-section">Если есть ошибки DPF, EGR, AdBlue</h2>
-        <p class="lead">
-          Ошибка в одной из этих систем часто связана с впуском, выпуском или датчиками. Поэтому диагностируем их вместе и только потом выбираем сценарий.
-        </p>
-      </div>
-      <div class="cells reveal md:grid-cols-3" style="--i:1">
-        {ecologyCards.map((card) => (
-          <a class="cell cell--link !p-0" href={`/${card.slug}/`}>
-            <ServiceGlyph kind={card.kind} label={card.label} />
-            <div class="flex flex-1 flex-col p-5">
-              <h3 class="h-card">{card.title}</h3>
-              <p class="mt-3 flex-1 text-[0.9375rem] leading-6 text-muted">{card.description}</p>
-              <span class="text-link mt-4">Подробнее <span class="arrow" aria-hidden="true">→</span></span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="approach-title">
+  <section class="section section--tint" aria-labelledby="approach-title">
     <div class="container">
       <div class="section-head reveal">
         <h2 id="approach-title" class="h-section">Как мы работаем</h2>
@@ -229,7 +189,7 @@ const dateFormat = new Intl.DateTimeFormat(['ru-BY', 'ru'], { dateStyle: 'long' 
     </div>
   </section>
 
-  <section class="section section--tint" aria-labelledby="deliverables-title">
+  <section class="section" aria-labelledby="deliverables-title">
     <div class="container grid gap-10 lg:grid-cols-2 lg:gap-16">
       <div class="reveal">
         <h2 id="deliverables-title" class="h-section">Что вы получаете</h2>

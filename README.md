@@ -1,6 +1,6 @@
 # DynoCore Website
 
-Astro + TypeScript + Tailwind site. Pages are prerendered; the `/api/lead` endpoint runs on the Node adapter (standalone). Project background (brand, SEO, content rules) is in [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).
+Astro + TypeScript + Tailwind site. Pages are prerendered; the `/api/lead` endpoint runs on the Node adapter (standalone). Project background (brand, SEO, content rules) is in [PRODUCT.md](PRODUCT.md).
 
 ## Requirements
 
