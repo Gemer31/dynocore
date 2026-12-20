@@ -5,6 +5,7 @@ export const siteConfig = {
     'Чип-тюнинг, диагностика и инженерная калибровка ЭБУ в Беларуси с резервной копией заводской программы.',
   url: import.meta.env.SITE_URL ?? 'https://dynocore.by',
   locale: 'ru_BY',
+  // TODO: placeholder number, replace with the real phone before launch.
   phone: '+375 29 000-00-00',
   email: 'hello@dynocore.by',
   address: 'Минск, адрес сервиса уточняется',
@@ -17,9 +18,15 @@ export const siteConfig = {
   }
 };
 
-export const mainNav = [
+export const phoneHref = `tel:${siteConfig.phone.replace(/[^\d+]/g, '')}`;
+
+export const mainNav: { href: string; label: string; match?: string[] }[] = [
   { href: '/chip-tyuning/', label: 'Чип-тюнинг' },
-  { href: '/diagnostika-egr/', label: 'Удаление экологии' },
+  {
+    href: '/diagnostika-egr/',
+    label: 'DPF / EGR / AdBlue',
+    match: ['/problemy-dpf-fap/', '/diagnostika-adblue-scr/']
+  },
   { href: '/ceny/', label: 'Цены' },
   { href: '/raboty/', label: 'Работы' },
   { href: '/blog/', label: 'Блог' },

@@ -2,6 +2,12 @@
 import LeadForm from '../forms/LeadForm';
 import { MessengerIcon } from '../icons/MessengerIcon';
 import { siteConfig } from '../../data/site';
+
+const messengerLinks = [
+  { key: 'telegram', label: 'Написать в Telegram', href: siteConfig.messengers.telegram },
+  { key: 'viber', label: 'Написать в Viber', href: siteConfig.messengers.viber },
+  { key: 'instagram', label: 'Написать в Instagram', href: siteConfig.messengers.instagram }
+] as const;
 ---
 
 <section class="section" aria-labelledby="lead-title">
@@ -11,28 +17,22 @@ import { siteConfig } from '../../data/site';
       <p class="lead mt-5 max-w-xl">
         Отправьте данные авто, и мы уточним подходящий сценарий: чип-тюнинг, диагностика или решение по EGR, DPF/FAP и AdBlue/SCR после проверки.
       </p>
-      <div class="mt-6 flex flex-wrap gap-2">
-        <a class="icon-btn focus-ring" href={siteConfig.messengers.telegram} data-analytics-event="messenger_click" data-analytics-label="lead_telegram" aria-label="Telegram"
-          ><MessengerIcon messenger="telegram" className="h-5 w-5" /></a
-        >
-        <a class="icon-btn focus-ring" href={siteConfig.messengers.viber} data-analytics-event="messenger_click" data-analytics-label="lead_viber" aria-label="Viber"
-          ><MessengerIcon messenger="viber" className="h-5 w-5" /></a
-        >
-        <a class="icon-btn focus-ring" href={siteConfig.messengers.instagram} data-analytics-event="messenger_click" data-analytics-label="lead_instagram" aria-label="Instagram"
-          ><MessengerIcon messenger="instagram" className="h-5 w-5" /></a
-        >
+      <div class="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+        {messengerLinks.map((item) => (
+          <a class="btn btn--ghost focus-ring justify-start" href={item.href} data-analytics-event="messenger_click" data-analytics-label={`lead_${item.key}`}>
+            <MessengerIcon messenger={item.key} className="h-5 w-5" />
+            {item.label}
+          </a>
+        ))}
       </div>
-      <figure class="mt-8 hidden sm:block">
-        <img
-          class="h-56 w-full object-cover opacity-70 [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,#000_20%,#000_80%,transparent),linear-gradient(to_bottom,transparent,#000_20%,#000_80%,transparent)] [-webkit-mask-composite:source-in]"
-          src="https://adsboard-static.spectrumdata.tech/files/blog_previews/7837a08dc300dd8/v47aeca.jpg"
-          alt=""
-          width="800"
-          height="450"
-          loading="lazy"
-          decoding="async"
-        />
-      </figure>
+      <div class="mt-8 hidden border-t border-white/10 pt-6 sm:block">
+        <p class="h-card">Что удобно подготовить</p>
+        <ul class="row-list mt-3 max-w-md">
+          <li><span class="tick" aria-hidden="true"></span>Марку, модель, год и двигатель, если знаете</li>
+          <li><span class="tick" aria-hidden="true"></span>Коды ошибок или фото сообщений на панели</li>
+          <li><span class="tick" aria-hidden="true"></span>Что хотите изменить в поведении автомобиля</li>
+        </ul>
+      </div>
     </div>
     <div class="reveal" style="--i:1">
       <LeadForm client:visible />

@@ -1,0 +1,12 @@
+---
+import { CallChannelIcon } from '../icons/MessengerIcon';
+import { phoneHref } from '../../data/site';
+---
+
+<div class="contact-bar md:hidden">
+  <a class="btn btn--ghost focus-ring" href={phoneHref} data-analytics-event="phone_click" data-analytics-label="sticky_phone">
+    <CallChannelIcon className="h-5 w-5" />
+    Позвонить
+  </a>
+  <a class="btn btn--primary focus-ring" href="#lead-form" data-analytics-event="lead_cta_click" data-analytics-label="sticky_write">Написать</a>
+</div>

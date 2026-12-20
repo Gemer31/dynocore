@@ -1,6 +1,7 @@
 ﻿---
 import Footer from '../components/ui/Footer.astro';
 import Header from '../components/ui/Header.astro';
+import StickyContactBar from '../components/ui/StickyContactBar.astro';
 import { siteConfig } from '../data/site';
 import { automotiveBusinessSchema, organizationSchema, websiteSchema, type JsonLd } from '../lib/schema';
 import { absoluteUrl, canonicalPath } from '../lib/seo';
@@ -124,6 +125,7 @@ const yandexId = import.meta.env.PUBLIC_YANDEX_METRIKA_ID;
       <slot />
     </main>
     <Footer />
+    <StickyContactBar />
     <script is:inline>
       (function () {
         var items = document.querySelectorAll('.reveal');

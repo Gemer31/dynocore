@@ -1,12 +1,19 @@
 import { z } from 'zod';
 
+export const leadGoals = [
+  'Чип-тюнинг, настройка мощности',
+  'Диагностика ЭБУ',
+  'Ошибки EGR, DPF/FAP, AdBlue/SCR',
+  'Пока не знаю, нужна консультация'
+] as const;
+
 export const leadSchema = z.object({
   brand: z.string().trim().min(2, 'Укажите марку автомобиля').max(80),
   model: z.string().trim().min(1, 'Укажите модель').max(80),
-  engine: z.string().trim().min(1, 'Укажите двигатель').max(80),
-  year: z.string().trim().regex(/^(19|20)\d{2}$/, 'Укажите корректный год'),
+  engine: z.string().trim().max(80).optional().or(z.literal('')),
+  year: z.string().trim().regex(/^(19|20)\d{2}$/, 'Укажите корректный год, например 2018').optional().or(z.literal('')),
   goal: z.string().trim().min(3, 'Выберите цель обращения').max(120),
-  phone: z.string().trim().min(7, 'Укажите телефон или мессенджер').max(40),
+  phone: z.string().trim().min(7, 'Укажите номер телефона').max(40),
   messenger: z.enum(['telegram', 'viber', 'whatsapp', 'instagram', 'phone']),
   vin: z.string().trim().max(80).optional().or(z.literal('')),
   comment: z.string().trim().max(700).optional().or(z.literal('')),

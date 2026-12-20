@@ -1,66 +1,134 @@
 ﻿---
 import { getCollection } from 'astro:content';
 import HomeHero from '../components/sections/HomeHero.astro';
+import Faq from '../components/sections/Faq.astro';
 import LeadSection from '../components/sections/LeadSection.astro';
 import NewsBlock from '../components/sections/NewsBlock.astro';
+import ServiceGlyph from '../components/ui/ServiceGlyph.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { servicePages, type ServicePage } from '../data/services';
+import type { FaqItem } from '../data/services';
 import { breadcrumbSchema, serviceSchema } from '../lib/schema';
 
-const serviceBySlug = new Map(servicePages.map((service) => [service.slug, service]));
-const powerService = serviceBySlug.get('chip-tyuning');
-const ecologyServices = ['problemy-dpf-fap', 'diagnostika-egr', 'diagnostika-adblue-scr']
-  .map((slug) => serviceBySlug.get(slug))
-  .filter((service): service is ServicePage => Boolean(service));
-const ecologyCardContent: Record<string, { label: string; title: string; description: string }> = {
-  'problemy-dpf-fap': {
+const powerCards = [
+  {
+    slug: 'chip-tyuning',
+    kind: 'ecu',
+    label: 'ЭБУ',
+    title: 'Чип-тюнинг',
+    description: 'Диагностика, резервная копия и калибровка ЭБУ под состояние и задачу вашего автомобиля.'
+  },
+  {
+    slug: 'chip-tyuning-dizel',
+    kind: 'diesel',
+    label: 'ДИЗЕЛЬ',
+    title: 'Дизельные двигатели',
+    description: 'Настройка отклика и тяги дизеля с учетом его состояния и ресурса узлов.'
+  },
+  {
+    slug: 'chip-tyuning-benzin',
+    kind: 'petrol',
+    label: 'БЕНЗИН',
+    title: 'Бензиновые двигатели',
+    description: 'Настройка отклика и подачи тяги бензинового мотора с учетом его состояния и топлива.'
+  }
+] as const;
+
+const ecologyCards = [
+  {
+    slug: 'problemy-dpf-fap',
+    kind: 'dpf',
     label: 'DPF / FAP',
     title: 'Сажевый фильтр',
     description: 'Диагностика ошибок, частых регенераций, потери тяги и причин засорения фильтра.'
   },
-  'diagnostika-egr': {
+  {
+    slug: 'diagnostika-egr',
+    kind: 'egr',
     label: 'EGR',
-    title: 'Клапан рециркуляции',
+    title: 'Клапан рециркуляции отработавших газов',
     description: 'Проверка клапана, впуска, датчиков и причин рывков, дымности или нестабильных оборотов.'
   },
-  'diagnostika-adblue-scr': {
+  {
+    slug: 'diagnostika-adblue-scr',
+    kind: 'scr',
     label: 'AdBlue / SCR',
-    title: 'Система мочевины',
-    description: 'Разбор ошибок NOx, предупреждений о запрете запуска, насоса, форсунки и качества жидкости.'
+    title: 'Система AdBlue',
+    description:
+      'AdBlue — жидкость, которая помогает очищать выхлоп дизеля. Если на панели появилась ошибка или предупреждение, сначала нужна диагностика: причиной может быть жидкость, насос, форсунка или датчик.'
   }
-};
+] as const;
+
+const doList = [
+  'Сначала диагностика: считываем ошибки и проверяем состояние систем.',
+  'Сохраняем резервную копию заводской прошивки до любых изменений.',
+  'Отдаем приоритет исправным заводским системам автомобиля.',
+  'Различаем сценарии: ремонт, чистка, замена узлов и программная настройка — это разные задачи.'
+];
+
+const dontList = [
+  'Не обещаем прохождение технического осмотра.',
+  'Не обещаем одинаковый результат на разных автомобилях.',
+  'Не предлагаем один универсальный файл для любой машины.',
+  'Не называем цифры прироста, пока не проверено состояние автомобиля.'
+];
+
+const steps = [
+  ['Проверяем исходное состояние', 'Считываем ошибки, смотрим параметры и фиксируем, можно ли безопасно переходить к настройке.'],
+  ['Сохраняем заводскую программу', 'Делаем резервную копию стоковой прошивки перед любыми изменениями в ЭБУ.'],
+  ['Настраиваем под задачу', 'Подбираем тягу, отклик и ограничения с учетом мотора, топлива, ресурса узлов и эксплуатации.']
+];
+
+const deliverables = [
+  'Результат диагностики: ошибки и состояние систем автомобиля',
+  'Резервная копия заводской прошивки',
+  'Оценка потенциала настройки именно для вашего автомобиля',
+  'Калибровка под вашу задачу',
+  'Условия работ фиксируются до их начала'
+];
+
+const costFactors = [
+  'Результат диагностики автомобиля',
+  'Тип ЭБУ и особенности автомобиля',
+  'Объем и сложность работ'
+];
+
+const faqItems: FaqItem[] = [
+  {
+    question: 'Можно ли вернуть заводскую прошивку?',
+    answer: 'Да. Перед любыми изменениями мы делаем резервную копию заводской программы ЭБУ, поэтому при необходимости к ней можно вернуться.'
+  },
+  {
+    question: 'Гарантируете ли вы прохождение технического осмотра?',
+    answer: 'Нет, мы не обещаем прохождение технического осмотра. Результат зависит от автомобиля, его состояния и действующих требований.'
+  },
+  {
+    question: 'Это законно?',
+    answer:
+      'Это зависит от вида работ, автомобиля и действующих в Беларуси требований. Поэтому для систем EGR, DPF и AdBlue мы начинаем с диагностики и отдаем приоритет исправным заводским системам, а ремонт, чистку, замену и программную настройку считаем разными сценариями.'
+  },
+  {
+    question: 'Есть ли риск для двигателя?',
+    answer:
+      'Любое вмешательство в калибровку требует аккуратности. Поэтому мы сначала проверяем состояние двигателя и ЭБУ и говорим, если автомобилю лучше сначала устранить неисправности.'
+  },
+  {
+    question: 'Сколько времени занимают работы?',
+    answer: 'Это зависит от автомобиля, типа ЭБУ и объема работ. Срок мы уточняем после получения данных об автомобиле и диагностики.'
+  },
+  {
+    question: 'Что нужно, чтобы начать?',
+    answer:
+      'Оставьте заявку: марку, модель, номер телефона и удобный мессенджер. Двигатель, год и коды ошибок можно добавить сразу или уточнить позже — дальше мы свяжемся с вами в рабочее время.'
+  }
+];
+
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()).slice(0, 2);
-const serviceMedia: Record<string, { image: string; alt: string }> = {
-  'chip-tyuning': {
-    image: 'https://detunauto.by/site/assets/files/1058/26785674.jpg',
-    alt: 'Чип-тюнинг и диагностика: ноутбук на открытом моторном отсеке, анализ параметров двигателя'
-  },
-  'chip-tyuning-dizel': {
-    image: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=900&q=80',
-    alt: 'Диагностика двигателя в сервисной зоне'
-  },
-  'chip-tyuning-benzin': {
-    image: 'https://images.unsplash.com/photo-1502161254066-6c74afbf07aa?auto=format&fit=crop&w=900&q=80',
-    alt: 'Бензиновый автомобиль на темной площадке'
-  },
-  'diagnostika-egr': {
-    image: 'https://sts.parts/storage/units/big/perevirka-klapana-egr.jpg',
-    alt: 'Проверка и диагностика клапана EGR'
-  },
-  'problemy-dpf-fap': {
-    image: 'https://rus-cars.org/wp-content/uploads/2020/10/sazhevi-filtr-1-770x420.jpg',
-    alt: 'Сажевый фильтр DPF/FAP'
-  },
-  'diagnostika-adblue-scr': {
-    image: 'https://www.avtoradosti.com.ua/files/2024/blog/AdBlue/4.jpg',
-    alt: 'Крышка бачка AdBlue / DEF на автомобиле'
-  }
-};
+const dateFormat = new Intl.DateTimeFormat(['ru-BY', 'ru'], { dateStyle: 'long' });
 ---
 
 <BaseLayout
   title="DynoCore | Чип-тюнинг и прошивка ЭБУ в Беларуси"
-  description="Чип-тюнинг, диагностика ЭБУ, удаление экологии после проверки и расчет прироста для автомобилей в Беларуси."
+  description="Чип-тюнинг и диагностика ЭБУ в Беларуси, диагностика EGR, DPF и AdBlue, резервная копия заводской прошивки и расчет для вашего автомобиля."
   canonical="/"
   jsonLd={[
     serviceSchema('Чип-тюнинг и прошивка ЭБУ', 'Диагностика, резервная копия и калибровка ЭБУ под состояние автомобиля.', '/'),
@@ -69,86 +137,78 @@ const serviceMedia: Record<string, { image: string; alt: string }> = {
 >
   <HomeHero />
 
-  <section class="section section--tint" aria-labelledby="services-title">
+  <section class="section section--tint" aria-labelledby="scope-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="scope-title" class="h-section">Что мы делаем и чего не делаем</h2>
+        <p class="lead">
+          Работаем с исправными системами и честно говорим о границах: решение по каждому автомобилю принимается после диагностики.
+        </p>
+      </div>
+      <div class="cells reveal md:grid-cols-2" style="--i:1">
+        <div class="cell">
+          <h3 class="h-card">Что делаем</h3>
+          <ul class="row-list mt-3">
+            {doList.map((item) => (
+              <li><span class="tick tick--ok" aria-hidden="true"></span>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="cell">
+          <h3 class="h-card">Чего не делаем</h3>
+          <ul class="row-list mt-3">
+            {dontList.map((item) => (
+              <li><span class="tick tick--no" aria-hidden="true"></span>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="services-title">
     <div class="container">
       <div class="section-head reveal">
         <div>
           <p class="eyebrow">Услуги</p>
-          <h2 id="services-title" class="h-section mt-4">Выберите задачу</h2>
+          <h2 id="services-title" class="h-section mt-4">Настройка мощности</h2>
         </div>
-        <p class="lead">
-          Разделяем настройку мощности и решение проблем дизельных экологических систем. Так проще выбрать нужную страницу и не смешивать разные причины ошибок.
-        </p>
+        <p class="lead">Программная калибровка ЭБУ под задачу владельца: отклик педали, ровная тяга, контроль параметров.</p>
       </div>
-
-      <div class="grid gap-4">
-        {powerService && (
-          <a class="panel panel--link media-zoom reveal group grid overflow-hidden lg:grid-cols-[34%_66%]" href={`/${powerService.slug}/`}>
-            <div class="relative h-40 overflow-hidden lg:h-auto lg:min-h-[13rem]">
-              <img
-                class="h-full w-full object-cover opacity-75"
-                src={serviceMedia[powerService.slug]?.image}
-                alt={serviceMedia[powerService.slug]?.alt}
-                width="900"
-                height="600"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-ink/60"></div>
-            </div>
-            <div class="p-5 lg:p-7">
-              <p class="eyebrow">Настройка мощности автомобиля</p>
-              <h3 class="mt-3 text-xl font-semibold leading-snug tracking-tight md:text-2xl">{powerService.h1}</h3>
-              <p class="mt-3 max-w-2xl text-sm leading-6 text-muted md:text-[0.9375rem]">{powerService.intro}</p>
-              <ul class="mt-4 flex flex-wrap gap-2">
-                {powerService.bullets.map((item) => (
-                  <li class="tag">{item}</li>
-                ))}
-              </ul>
-              <span class="text-link mt-5">Подробнее <span class="arrow" aria-hidden="true">→</span></span>
+      <div class="cells reveal md:grid-cols-3" style="--i:1">
+        {powerCards.map((card) => (
+          <a class="cell cell--link !p-0" href={`/${card.slug}/`}>
+            <ServiceGlyph kind={card.kind} label={card.label} />
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="h-card">{card.title}</h3>
+              <p class="mt-3 flex-1 text-[0.9375rem] leading-6 text-muted">{card.description}</p>
+              <span class="text-link mt-4">Подробнее <span class="arrow" aria-hidden="true">→</span></span>
             </div>
           </a>
-        )}
+        ))}
+      </div>
+    </div>
+  </section>
 
-        <div class="panel reveal p-5 md:p-7" style="--i:1">
-          <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p class="eyebrow">Экологические системы автомобиля</p>
-              <h3 class="mt-4 text-2xl font-semibold tracking-tight md:text-3xl">DPF/FAP, EGR и AdBlue/SCR системы</h3>
-              <p class="mt-3 max-w-2xl text-sm leading-6 text-muted md:text-[0.9375rem]">
-                Системы экологии в автомобиле неразрывно связаны друг с другом.
-                Ошибка одной системы часто может быть связана с соседними узлами: впуском, выпуском, датчиками.
-                Поэтому эти системы должны диагностироваться вместе.
-              </p>
+  <section class="section section--tint" aria-labelledby="ecology-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="ecology-title" class="h-section">Если есть ошибки DPF, EGR, AdBlue</h2>
+        <p class="lead">
+          Эти системы дизеля связаны друг с другом: ошибка одной часто связана с соседними узлами — впуском, выпуском, датчиками. Поэтому диагностируем их вместе и только потом выбираем сценарий.
+        </p>
+      </div>
+      <div class="cells reveal md:grid-cols-3" style="--i:1">
+        {ecologyCards.map((card) => (
+          <a class="cell cell--link !p-0" href={`/${card.slug}/`}>
+            <ServiceGlyph kind={card.kind} label={card.label} />
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="h-card">{card.title}</h3>
+              <p class="mt-3 flex-1 text-[0.9375rem] leading-6 text-muted">{card.description}</p>
+              <span class="text-link mt-4">Подробнее <span class="arrow" aria-hidden="true">→</span></span>
             </div>
-            <span class="tag w-fit shrink-0 !border-blue/40 !text-blue">Сначала диагностика</span>
-          </div>
-
-          <div class="cells mt-6 md:grid-cols-3">
-            {ecologyServices.map((service) => (
-              <a class="cell cell--link media-zoom group !p-0" href={`/${service.slug}/`}>
-                <div class="relative h-36 shrink-0 overflow-hidden">
-                  <img
-                    class="h-full w-full object-cover opacity-70"
-                    src={serviceMedia[service.slug]?.image}
-                    alt={serviceMedia[service.slug]?.alt}
-                    width="770"
-                    height="420"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f16] via-transparent to-transparent"></div>
-                </div>
-                <div class="flex flex-1 flex-col p-5">
-                  <p class="mono text-xs text-gold">{ecologyCardContent[service.slug].label}</p>
-                  <h4 class="h-card mt-2">{ecologyCardContent[service.slug].title}</h4>
-                  <p class="mt-3 flex-1 text-sm leading-6 text-muted">{ecologyCardContent[service.slug].description}</p>
-                  <span class="text-link mt-4">Подробнее <span class="arrow" aria-hidden="true">→</span></span>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -156,44 +216,61 @@ const serviceMedia: Record<string, { image: string; alt: string }> = {
   <section class="section" aria-labelledby="approach-title">
     <div class="container">
       <div class="section-head reveal">
-        <div>
-          <p class="eyebrow">Подход</p>
-          <h2 id="approach-title" class="h-section mt-4">Калибровка под конкретный автомобиль</h2>
-        </div>
+        <h2 id="approach-title" class="h-section">Калибровка под конкретный автомобиль</h2>
         <p class="lead">
           Мы оцениваем состояние двигателя, тип ЭБУ, прошивку, пробег и цель владельца. Поэтому расчет прироста и ограничения определяются диагностикой, а не названием марки.
         </p>
       </div>
-      <div class="cells reveal md:grid-cols-3" style="--i:1">
-        {[
-          ['Проверяем исходное состояние', 'Считываем ошибки, смотрим параметры и фиксируем, можно ли безопасно переходить к настройке.'],
-          ['Сохраняем заводскую программу', 'Делаем резервную копию стоковой прошивки перед любыми изменениями в ЭБУ.'],
-          ['Настраиваем под задачу', 'Подбираем тягу, отклик и ограничения с учетом мотора, топлива, ресурса узлов и эксплуатации.']
-        ].map(([title, description], index) => (
-          <div class="cell">
-            <span class="mono text-xs text-blue">0{index + 1}</span>
-            <h3 class="h-card mt-4">{title}</h3>
-            <p class="mt-3 text-sm leading-6 text-muted">{description}</p>
-          </div>
+      <ol class="steps reveal" style="--i:1">
+        {steps.map(([title, description], index) => (
+          <li class="step">
+            <span class="step__num" aria-hidden="true">{index + 1}</span>
+            <h3 class="h-card">{title}</h3>
+            <p class="mt-3 max-w-sm text-[0.9375rem] leading-6 text-muted">{description}</p>
+          </li>
         ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="deliverables-title">
+    <div class="container grid gap-10 lg:grid-cols-2 lg:gap-16">
+      <div class="reveal">
+        <h2 id="deliverables-title" class="h-section">Что вы получаете</h2>
+        <ul class="row-list mt-6">
+          {deliverables.map((item) => (
+            <li><span class="tick tick--ok" aria-hidden="true"></span>{item}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="reveal" style="--i:1">
+        <h2 id="cost-title" class="h-section">Как формируется стоимость</h2>
+        <p class="lead mt-4">Точная стоимость зависит от результатов диагностики, поэтому заранее мы ее не называем. На итог влияют:</p>
+        <ul class="row-list mt-4">
+          {costFactors.map((item) => (
+            <li><span class="tick" aria-hidden="true"></span>{item}</li>
+          ))}
+        </ul>
+        <a class="text-link mt-5" href="/ceny/">Подробнее о ценах <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
+  <Faq items={faqItems} title="Частые вопросы" />
+
+  <LeadSection />
+
   <section class="section section--tint" aria-labelledby="blog-title">
     <div class="container">
       <div class="section-head reveal">
-        <div>
-          <p class="eyebrow">Экспертный блог</p>
-          <h2 id="blog-title" class="h-section mt-4">Полезные материалы</h2>
-        </div>
+        <h2 id="blog-title" class="h-section">Полезные материалы</h2>
       </div>
       <div class="cells reveal md:grid-cols-2" style="--i:1">
         {posts.map((post) => (
           <a class="cell cell--link" href={`/blog/${post.slug}/`}>
-            <time class="mono text-xs text-muted" datetime={post.data.pubDate.toISOString()}>{new Intl.DateTimeFormat('ru-BY').format(post.data.pubDate)}</time>
+            <time class="mono text-[0.8125rem] text-muted" datetime={post.data.pubDate.toISOString()}>{dateFormat.format(post.data.pubDate)}</time>
             <h3 class="h-card mt-3 text-xl">{post.data.title}</h3>
-            <p class="mt-3 flex-1 text-sm leading-6 text-muted">{post.data.description}</p>
+            <p class="mt-3 flex-1 text-[0.9375rem] leading-6 text-muted">{post.data.description}</p>
             <span class="text-link mt-4">Читать <span class="arrow" aria-hidden="true">→</span></span>
           </a>
         ))}
@@ -201,6 +278,5 @@ const serviceMedia: Record<string, { image: string; alt: string }> = {
     </div>
   </section>
 
-  <NewsBlock />
-  <LeadSection />
+  <NewsBlock limit={3} />
 </BaseLayout>

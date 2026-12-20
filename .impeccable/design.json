@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T14:30:00+03:00",
+  "title": "Design System: DynoCore",
+  "extensions": {
+    "colorMeta": {
+      "blue": { "role": "primary", "displayName": "Calibration Blue", "canonical": "#2F80ED" },
+      "gold": { "role": "secondary", "displayName": "Dyno Gold", "canonical": "#C8A96A" },
+      "success": { "role": "tertiary", "displayName": "Verified Green", "canonical": "#22C55E" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#080B10" },
+      "graphite": { "role": "neutral", "displayName": "Graphite", "canonical": "#111827" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Home hero H1." },
+      "label-mono": { "displayName": "Label Mono", "purpose": "Eyebrows, tags, technical figures." }
+    },
+    "shadows": [
+      { "name": "glow", "value": "0 0 40px rgba(47,128,237,0.18)", "purpose": "Rare blue accent." },
+      { "name": "gold", "value": "0 0 32px rgba(200,169,106,0.16)", "purpose": "Rare gold accent." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Entrances, hover, reveals." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "Dyno chart line drawing." }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main call to action.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Обсудить настройку</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;border:1px solid transparent;border-radius:4px;padding:.6rem 1.25rem;font:600 .9375rem 'Plex Sans',system-ui,sans-serif;cursor:pointer}.ds-btn-primary{background:#2F80ED;color:#080B10}.ds-btn-primary:hover{background:#4592F5}.ds-btn:focus-visible{outline:2px solid #2F80ED;outline-offset:3px}.ds-btn:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action.",
+      "html": "<button class=\"ds-btn ds-btn-ghost\">Как проходит настройка</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;border:1px solid transparent;border-radius:4px;padding:.6rem 1.25rem;font:600 .9375rem 'Plex Sans',system-ui,sans-serif;background:transparent;cursor:pointer}.ds-btn-ghost{border-color:rgba(229,231,235,.2);color:#E5E7EB}.ds-btn-ghost:hover{border-color:#C8A96A;background:rgba(255,255,255,.03)}.ds-btn:focus-visible{outline:2px solid #2F80ED;outline-offset:3px}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Hairline panel with registration ticks.",
+      "html": "<div class=\"ds-panel\"><h3>Диагностика</h3><p>Перед работой.</p></div>",
+      "css": ".ds-panel{position:relative;border:1px solid rgba(229,231,235,.1);border-radius:4px;background:rgba(17,24,39,.6);color:#E5E7EB;padding:1.25rem;font-family:'Plex Sans',system-ui,sans-serif}.ds-panel h3{margin:0 0 .5rem;font-size:1.125rem;font-weight:600}.ds-panel p{margin:0;color:#9CA3AF}.ds-panel::before{content:'';position:absolute;top:-1px;left:-1px;width:9px;height:9px;border:1px solid #2F80ED;border-right:0;border-bottom:0}.ds-panel::after{content:'';position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border:1px solid #2F80ED;border-top:0;border-left:0}.ds-panel:hover{border-color:rgba(47,128,237,.5)}"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Mono label chip.",
+      "html": "<span class=\"ds-tag\">ECU</span>",
+      "css": ".ds-tag{display:inline-flex;border:1px solid rgba(229,231,235,.1);border-radius:2px;padding:.3rem .6rem;color:#9CA3AF;font:400 .75rem 'Plex Mono',ui-monospace,monospace}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Calibration Lab",
+    "overview": "A dark, instrument-grade workspace where every surface reads like measured data: hairline borders, a faint blueprint grid, registration ticks on panels, and monospaced figures.",
+    "keyCharacteristics": [
+      "Near-black ink canvas with a 64px blueprint grid fading out downward.",
+      "One blue accent for action; gold only for technical labels and hover accents.",
+      "Flat, hairline-defined surfaces; glow is a rare accent.",
+      "Plex Sans for reading, Plex Mono for technical figures.",
+      "CSS/SVG motion only; respects `prefers-reduced-motion`."
+    ],
+    "rules": [
+      { "name": "The One Action Rule", "body": "Blue means \"act or navigate\"; never use it as decoration.", "section": "colors" },
+      { "name": "The Gold Whisper Rule", "body": "Gold appears only in small mono labels and hover accents, never as a fill.", "section": "colors" },
+      { "name": "The Hairline Rule", "body": "Separate with a 1px line, not a shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use Ink #080B10 as canvas and hairlines rgba(229,231,235,.1) to separate.",
+      "Do reserve Calibration Blue for actions and focus (2px outline, 3px offset).",
+      "Do set technical figures in Plex Mono with tabular numbers.",
+      "Do keep motion to CSS/SVG with the --ease-out curve and honor reduced motion."
+    ],
+    "donts": [
+      "Don't use flames, checkered flags, neon or RGB-tuner styling.",
+      "Don't add shadows for elevation; use borders and tone.",
+      "Don't use gold as a fill or for body text.",
+      "Don't show fabricated charts, gains or ratings; hero visuals stay abstract."
+    ]
+  }
+}
