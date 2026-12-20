@@ -1,484 +1,138 @@
-     1|# DynoCore Project Context
-     2|
-     3|## Назначение Документа
-     4|
-     5|Этот файл должен быстро объяснять LLM и разработчикам, что представляет собой проект, какие решения уже приняты, какие технологии используются и как безопасно вносить правки.
-     6|
-     7|Документ нужно обновлять:
-     8|
-     9|- перед началом имплементации, если меняется идея, стек, структура или SEO-стратегия;
-    10|- после завершения крупных этапов разработки;
-    11|- после финальной сборки сайта, когда появятся реальные файлы, команды запуска, интеграции, переменные окружения и ограничения.
-    12|
-    13|## Проект
-    14|
-    15|`DynoCore` - SEO-ориентированный лидогенерационный сайт для услуг чип-тюнинга автомобилей в Республике Беларусь, русскоязычная выдача.
-    16|
-    17|Цель сайта - получать заявки от владельцев автомобилей, которым нужна прошивка ЭБУ, чип-тюнинг, диагностика, решение проблем EGR/DPF/FAP/AdBlue/SCR в рамках категории `Удаление экологии` или консультация по безопасному приросту мощности.
-    18|
-    19|Формат - многостраничный сайт, а не один лендинг. Причина: в нише есть разные коммерческие интенты, которые должны ранжироваться отдельными страницами.
-    20|
-    21|## Бренд И Позиционирование
-    22|
-    23|Название: `DynoCore`.
-    24|
-    25|Базовый слоган бренда: `Точная настройка мощности. Без лишнего риска.`
-    26|
-    27|Актуальный главный экран главной страницы использует более эмоциональный H1: `Брось вызов стоку: почувствуй характер двигателя заново.`
-    28|
-    29|Позиционирование: инженерная калибровка ЭБУ с измеримым результатом, прозрачным процессом, резервной копией прошивки, диагностикой до работ и понятными гарантийными условиями.
-    30|
-    31|Коммерческий оффер: `Прошивка ЭБУ с диагностикой, оценкой потенциала настройки и резервной копией заводской программы.`
-    32|
-    33|Тон коммуникации:
-    34|
-    35|- профессиональный;
-    36|- уверенный, но без громких неподтвержденных обещаний;
-    37|- технологичный;
-    38|- понятный для владельца авто без глубоких технических знаний.
-    39|
-    40|Не использовать агрессивный гаражный стиль, визуальный шум, огонь, шашечки, чрезмерный гоночный китч и обещания вроде `безопасно для любого авто` или `гарантированное снижение расхода`.
-    41|
-    42|Для первого экрана главной дополнительно запрещены конкретные цифры прироста, упоминания стоимости/расчета стоимости, конкретные марки автомобилей и любые гарантированные обещания результата. Формулировки должны оставаться абстрактными: диагностика, отклик, тяга, контроль параметров, калибровка ЭБУ, резервная копия.
-    43|
-    44|## Целевая Аудитория
-    45|
-    46|Основные сегменты:
-    47|
-    48|- владельцы дизельных и бензиновых авто, которым не хватает тяги;
-    49|- владельцы автомобилей VAG, BMW, Mercedes, Audi, Skoda, Volvo, Toyota, Lexus, Ford, Renault, Peugeot/Citroen, Geely/Belgee, Haval, Chery;
-    50|- владельцы коммерческого транспорта;
-    51|- клиенты с проблемами EGR, DPF/FAP, AdBlue/SCR, которым нужен корректный сценарий решения после диагностики;
-    52|- пользователи, сравнивающие цену, безопасность, отзывы и реальные результаты.
-    53|
-    54|## SEO-Стратегия
-    55|
-    56|Основной рынок: Республика Беларусь, русскоязычная выдача.
-    57|
-    58|Главный подход: одна ключевая группа запросов - одна уникальная посадочная страница. Нельзя каннибализировать запросы между главной, страницами услуг, марок и городов.
-    59|
-    60|Коммерческие кластеры:
-    61|
-    62|- `чип тюнинг беларусь`, `чип тюнинг минск`, `чип тюнинг двигателя`;
-    63|- `прошивка эбу`, `прошивка двигателя`;
-    64|- `чип тюнинг дизель`, `чип тюнинг бензин`;
-    65|- `чип тюнинг stage 1`, `stage 2` и смежные запросы обрабатывать внутри общей страницы `/chip-tyuning/`, без отдельных публичных услуг Stage 1/Stage 2;
-    66|- `удаление экологии`, `диагностика egr`, `проблемы dpf`, `сажевый фильтр`, `adblue scr`, а также осторожная работа с коммерческими запросами `отключение egr`, `удаление dpf`, `отключение adblue`;
-    67|- `чип тюнинг цена`, `сколько стоит чип тюнинг`;
-    68|- `чип тюнинг bmw`, `чип тюнинг audi`, `чип тюнинг volkswagen`, `чип тюнинг mercedes` и другие марки.
-    69|
-    70|MVP-структура страниц:
-    71|
-    72|- `/` - главная страница и общая воронка заявки;
-    73|- `/chip-tyuning/` - основная услуга;
-    74|- `/chip-tyuning-dizel/` - дизельные автомобили;
-    75|- `/chip-tyuning-benzin/` - бензиновые автомобили;
-    76|- `/stage-1/` и `/stage-2/` - редиректы на `/chip-tyuning/`, не отдельные сервисные страницы;
-    77|- `/diagnostika-egr/` - диагностика и решения по EGR в категории `Удаление экологии`;
-    78|- `/problemy-dpf-fap/` - диагностика и решения проблем DPF/FAP в категории `Удаление экологии`;
-    79|- `/diagnostika-adblue-scr/` - диагностика и решения по AdBlue/SCR в категории `Удаление экологии`;
-    80|- `/ceny/` - цены и расчет;
-    81|- `/marki/[brand]/` - страницы марок, только с уникальным контентом;
-    82|- `/goroda/minsk/` - локальная страница, если есть реальное обслуживание региона;
-    83|- `/raboty/` - кейсы;
-    84|- `/blog/` - экспертные материалы;
-    85|- `/kontakty/` - контакты, карта, мессенджеры, NAP.
-    86|
-    87|On-page требования:
-    88|
-    89|- уникальные `title`, `description`, `h1` для каждой страницы;
-    90|- первый экран с услугой, регионом, преимуществом, CTA и доверием; на главной это `HomeHero` в стиле Dyno Command Center;
-    91|- FAQ на коммерческих посадочных;
-    92|- внутренние ссылки между услугами, марками, кейсами и статьями;
-    93|- schema.org JSON-LD: `Organization`, `WebSite`, `AutomotiveBusiness`/`AutoRepair`, `Service`, `FAQPage`, `BreadcrumbList`;
-    94|- `Review` и `AggregateRating` использовать только при наличии реальных отзывов на странице.
-    95|
-    96|## Рекомендуемый Стек
-    97|
-    98|Базовый стек:
-    99|
-   100|- Framework: `Astro`;
-   101|- Language: `TypeScript`;
-   102|- Styling: `Tailwind CSS`;
-   103|- Content: `Astro Content Collections` + `MDX`;
-   104|- Interactive islands: React или Svelte только там, где нужна интерактивность;
-   105|- Validation: `Zod`;
-   106|- Forms: Astro Actions или API endpoint;
-   107|- Anti-spam: honeypot + Cloudflare Turnstile;
-   108|- Analytics: Google Analytics 4, Google Tag Manager, Яндекс Метрика;
-   109|- SEO: sitemap, robots.txt, canonical, OpenGraph, JSON-LD;
-   110|- Deploy: Cloudflare Pages, Vercel или Netlify.
-   111|
-   112|Почему Astro: сайт является контентным и SEO-зависимым. Astro позволяет генерировать быстрые статические страницы, держать минимум клиентского JavaScript и удобно масштабировать посадочные страницы через content collections.
-   113|
-   114|## Предполагаемая Архитектура
-   115|
-   116|Ожидаемая структура после инициализации:
-   117|
-   118|```txt
-   119|src/
-   120|  actions/
-   121|    lead.ts
-   122|  components/
-   123|    forms/
-   124|    sections/
-   125|    seo/
-   126|    ui/
-   127|  content/
-   128|    blog/
-   129|    cases/
-   130|    goroda/
-   131|    marki/
-   132|    services/
-   133|  data/
-   134|    brands.ts
-   135|    goroda.ts
-   136|    models.ts
-   137|  layouts/
-   138|    BaseLayout.astro
-   139|    LandingLayout.astro
-   140|    BlogLayout.astro
-   141|  lib/
-   142|    analytics.ts
-   143|    forms.ts
-   144|    schema.ts
-   145|    seo.ts
-   146|  pages/
-   147|    index.astro
-   148|    blog/
-   149|      [slug].astro
-   150|    marki/
-   151|      [brand].astro
-   152|    goroda/
-   153|      [city].astro
-   154|    [slug].astro
-   155|    api/
-   156|      lead.ts
-   157|  styles/
-   158|    global.css
-   159|```
-   160|
-   161|## Дизайн-Система
-   162|
-   163|Визуальный стиль: темный, премиальный, технологичный, с ассоциацией инженерной лаборатории и точной настройки.
-   164|
-   165|Палитра:
-   166|
-   167|- `#080B10` - основной темный фон;
-   168|- `#111827` - графитовые секции;
-   169|- `#1E3A5F` - глубокий синий;
-   170|- `#2F80ED` - основной акцент;
-   171|- `#C8A96A` - премиальный золотой акцент;
-   172|- `#E5E7EB` - основной текст;
-   173|- `#9CA3AF` - вторичный текст;
-   174|- `#22C55E` - успешные состояния.
-   175|
-   176|Типографика:
-   177|
-   178|- заголовки: `Manrope` или `Inter Tight`;
-   179|- основной текст/UI: `Inter` или `Manrope`;
-   180|- технические цифры: `IBM Plex Mono`.
-   181|
-   182|Анимации:
-   183|
-   184|- плавное появление секций;
-   185|- мягкая подсветка графиков мощности;
-   186|- абстрактные индикаторы `отклик`, `тяга`, `контроль` без конкретных цифр и обещаний;
-   187|- SVG/CSS-анимации графика `До/После` и медленного ticker без тяжелого JavaScript;
-   188|- циклическая отрисовка графика должна иметь органичный переход между концом и началом: линия мягко затухает/растворяется и возвращается к старту без резкого скачка;
-   189|- hover-сдвиг карточек на 2-4px;
-   190|- аккуратные page transitions;
-   191|- без тяжелых анимаций, ухудшающих Core Web Vitals;
-   192|- обязательно учитывать `prefers-reduced-motion`.
-   193|
-   194|## Первый Экран Главной
-   195|
-   196|Главная страница использует компонент `src/components/sections/HomeHero.astro`. Старый отдельный `LogoIntro` больше не является первым экраном главной.
-   197|
-   198|Концепция: `Dyno Command Center` - темный премиальный интерфейс диностенда/ECU-лаборатории. Основной текст, CTA `Обсудить настройку` и `Как проходит настройка`, trust chips остаются главным содержанием. SVG-график `До/После` должен работать как крупный приглушенный фоновый слой за текстом, а не как отдельная правая карточка.
-   199|
-   200|Правила контента для `HomeHero`:
-   201|
-   202|- не использовать конкретные цифры прироста, проценты, лошадиные силы, Нм и сроки;
-   203|- не писать про расчет стоимости или цену;
-   204|- не указывать конкретные марки и модели автомобилей;
-   205|- не обещать гарантированный результат;
-   206|- использовать нейтральные формулировки про диагностику, калибровку ЭБУ, отклик педали, ровную тягу, контроль параметров и резервную копию.
-   207|
-   208|Технический подход:
-   209|
-   210|- Astro-only компонент без React island и без новых зависимостей;
-   211|- визуал на SVG и CSS-анимациях в `src/styles/global.css` с префиксом `home-hero-*`;
-   212|- график в `HomeHero` размещать абсолютным декоративным слоем, помечать `aria-hidden="true"` и не давать ему перекрывать читаемость H1/CTA;
-   213|- анимация графика постоянная, с плавным бесшовным переходом от конца цикла к началу и статичным fallback для `prefers-reduced-motion`;
-   214|- ticker на desktop, статичные chips на mobile;
-   215|- декоративные элементы помечать `aria-hidden`, важный смысл оставлять текстом;
-   216|- после изменений проверять `npm run check` и `npm run build`.
-   217|
-   218|Делегирование для переработки `HomeHero`:
-   219|
-   220|- `/ui-designer` - композиция фонового графика, степень приглушенности, читаемость текста, desktop/mobile-позиционирование.
-   221|- `/frontend-developer` - реализация в `src/components/sections/HomeHero.astro` и `src/styles/global.css`, CSS-анимации, `prefers-reduced-motion`, проверка сборки.
-   222|
-   223|## Воронка Лида
-   224|
-   225|Основной CTA: `Связаться`.
-   226|
-   227|Форма заявки должна быть короткой:
-   228|
-   229|1. Марка, модель, двигатель, год.
-   230|2. Цель обращения: больше мощности, меньше расход, диагностика, консультация.
-   231|3. Контакт: телефон и предпочтительный мессенджер.
-   232|4. Опционально: VIN или фото техпаспорта, только с пояснением зачем это нужно и что поле можно пропустить.
-   233|
-   234|Технические требования к заявкам:
-   235|
-   236|- сохранять UTM-метки;
-   237|- отправлять событие аналитики;
-   238|- иметь honeypot/Turnstile;
-   239|- запрашивать согласие на обработку персональных данных;
-   240|- поддерживать Telegram/Viber CTA;
-   241|- показывать понятное состояние успеха и ошибки;
-   242|- обещать понятный следующий шаг: консультация, диагностика или уточнение параметров автомобиля без гарантированных цифр и сроков;
-   243|- не терять заявку при ошибке внешней интеграции, если будет добавлено резервное логирование.
-   244|
-   245|## Новости И RSS-Агрегация
-   246|
-   247|На сайте нужен блок `Последние новости в мире чип-тюнинга`. На старте используется RSS/агрегация без AI.
-   248|
-   249|Цель блока:
-   250|
-   251|- показать, что сайт живой и следит за индустрией;
-   252|- дать пользователю полезные новости про тюнинг, ECU, performance и новые автомобили;
-   253|- не копировать чужие полные тексты;
-   254|- отправлять пользователя на оригинальный источник по ссылке.
-   255|
-   256|Рекомендуемый формат карточки:
-   257|
-   258|- заголовок;
-   259|- дата;
-   260|- источник;
-   261|- краткий анонс;
-   262|- изображение, если источник передал его в RSS;
-   263|- ссылка `Читать в источнике`.
-   264|
-   265|Правила использования контента:
-   266|
-   267|- не публиковать полный текст чужих статей;
-   268|- хранить только краткий excerpt/summary из RSS;
-   269|- обязательно показывать источник и внешнюю ссылку;
-   270|- изображения брать только из RSS `enclosure`/`media:content` или использовать локальный fallback-баннер;
-   271|- для SEO не считать агрегированные новости основным уникальным контентом сайта.
-   272|
-   273|Основные RSS-источники для реализации:
-   274|
-   275|- `tuningblog.eu` - `https://www.tuningblog.eu/feed/`, крупное европейское tuning/performance медиа.
-   276|- `Viezu` - `https://viezu.com/feed/`, профильный источник про ECU remapping и tuning.
-   277|- `Fast Car` - `https://fastcar.co.uk/tuning/feed/`, tuning-гайды и car culture.
-   278|- `Motor1 Aftermarket/Tuning` - `https://motor1.com/rss/category/aftermaket-tuning/`, aftermarket/tuning новости, URL проверить при реализации.
-   279|- `autoevolution Tuning` - `https://www.autoevolution.com/rss/backend-tuning.xml`, tuning-лента, URL проверить при реализации.
-   280|- `Auto Onliner` - `https://auto.onliner.by/?feed=rss2`, локальные автомобильные новости Беларуси, показывать только релевантные авто/рынку записи.
-   281|
-   282|Русскоязычные источники для мониторинга, но не как основные RSS на старте:
-   283|
-   284|- `CHIPTUNER.RU` - `https://chiptuner.ru/news/` или `https://chiptuner.ru/novosti/`, RSS не подтвержден.
-   285|- `АвтоЧип` - `https://www.avtochip.ru/news/`, RSS не подтвержден.
-   286|- `Rechip` - `https://rechip.ru/news`, RSS не подтвержден.
-   287|- `SVD CHIP` - `https://svdtuning.ru/chip-tuning-news.html`, RSS не подтвержден.
-   288|- `Drive2` - использовать осторожно, RSS не подтвержден, контент пользовательский.
-   289|
-   290|Технический подход:
-   291|
-   292|- создать серверный fetcher RSS-лент;
-   293|- нормализовать записи к единому типу `NewsItem`;
-   294|- фильтровать дубли по URL;
-   295|- фильтровать релевантность по ключевым словам: `ECU`, `remap`, `tuning`, `chip tuning`, `diesel`, `DPF`, `EGR`, `AdBlue`, `performance`, `software`, `прошивка`, `тюнинг`, `двигатель`, `рынок авто`;
-   296|- ограничивать вывод 6-9 последними релевантными новостями;
-   297|- обновлять кэш раз в неделю через scheduled job или build hook;
-   298|- при ошибке источника не ломать сайт, а использовать последний сохраненный snapshot;
-   299|- добавить fallback-изображение в стиле `DynoCore`.
-   300|
-   301|RSS-новости не должны индексироваться как отдельные SEO-страницы на старте. Это блок актуальности и доверия, а не замена экспертному блогу.
-   302|
-   303|## Юридические И Этические Ограничения
-   304|
-   305|Для страниц и блоков про EGR, DPF/FAP, AdBlue/SCR нельзя строить коммуникацию вокруг идеи `удалить экологию любой ценой`.
-   306|
-   307|Обязательная рамка:
-   308|
-   309|- сначала диагностика технического состояния автомобиля;
-   310|- приоритет исправности штатных систем для транспорта на дорогах общего пользования;
-   311|- ремонт, очистка, замена, адаптация и программные работы рассматриваются как разные сценарии;
-   312|- итоговое решение зависит от состояния автомобиля, требований эксплуатации и применимых норм;
-   313|- не обещать прохождение техосмотра, отсутствие последствий, вечное решение проблемы или одинаковый результат для всех авто.
-   314|
-   315|## Контентные Принципы
-   316|
-   317|Контент должен объяснять:
-   318|
-   319|- что такое чип-тюнинг;
-   320|- какие преимущества и ограничения он дает;
-   321|- когда чип-тюнинг делать нельзя;
-   322|- как проходит диагностика и прошивка;
-   323|- что аппаратные доработки и агрессивные настройки рассматриваются только после диагностики, без публичного разделения услуги на Stage 1/Stage 2;
-   324|- что такое EGR, DPF/FAP, AdBlue/SCR;
-   325|- что `Удаление экологии` - это диагностический кластер EGR/DPF/FAP/AdBlue/SCR с осторожным выбором сценария после проверки;
-   326|- почему важна резервная копия стоковой прошивки;
-   327|- что получает клиент после заявки;
-   328|- от чего зависит цена чип-тюнинга;
-   329|- как чип-тюнинг может влиять на техосмотр, гарантию и ресурс;
-   330|- почему клиенту стоит выбрать `DynoCore`.
-   331|
-   332|Для страниц услуг (`/chip-tyuning/`, `/problemy-dpf-fap/`, `/diagnostika-egr/`, `/diagnostika-adblue-scr/`) добавлена детализированная структура контентных блоков:
-   333|- `Заголовок 1-го экрана` (Услуга + ключевое преимущество)
-   334|- `Проблема` (на что жалуется клиент)
-   335|- `Решение` (что сделает мастер)
-   336|- `Принцип работы системы` (как устроен узел)
-   337|- `Что получит клиент после услуги` (список из 5-7 пунктов)
-   338|- `Когда это нужно делать` (конкретные симптомы)
-   339|- `Вопрос-ответ` (3-4 частых вопроса)
-   340|
-   341|На главной странице (`/`) блок услуг теперь разделен на две визуальные группы:
-   342|- `Программная оптимизация (чип-тюнинг)` - крупная карточка сверху на всю ширину.
-   343|- `Экологические системы дизеля` (`DPF/FAP`, `EGR`, `AdBlue/SCR`) - отдельный блок снизу с тремя связанными карточками и схемой взаимодействия систем.
-   344|
-   345|Нельзя давать точные или гарантированные обещания для всех авто. Формулировки должны учитывать состояние двигателя, пробег, тип мотора и качество обслуживания.
-   346|
-   347|Кейсы, отзывы, графики `до/после` и рейтинги должны быть реальными. Нельзя публиковать вымышленные отзывы, псевдокейсы или `AggregateRating`, если нет подтвержденных данных на странице.
-   348|
-   349|Доверительные блоки по мере готовности бизнеса:
-   350|
-   351|- УНП, адрес, карта, режим работы и мессенджеры;
-   352|- фото сервиса, оборудования и процесса;
-   353|- реальные отзывы со ссылками на внешние площадки;
-   354|- гарантийные условия с исключениями;
-   355|- примеры логов и результатов до/после без завышенных обещаний.
-   356|
-   357|## Правила Для Будущих LLM-Правок
-   358|
-   359|Перед изменениями:
-   360|
-   361|- прочитать этот файл;
-   362|- проверить актуальную структуру проекта;
-   363|- не менять стек без явной причины;
-   364|- не ломать SEO-URL без редиректа и обновления sitemap/canonical;
-   365|- не добавлять отдельные публичные страницы Stage 1/Stage 2; старые URL должны вести на `/chip-tyuning/`;
-   366|- сохранять уникальность контента на SEO-страницах;
-   367|- после изменения страниц проверять title, description, H1, FAQ, JSON-LD и внутренние ссылки;
-   368|- после изменения форм проверять валидацию, состояния ошибки/успеха, UTM и события аналитики;
-   369|- после изменения дизайна проверять mobile-first адаптивность и контраст.
-   370|
-   371|Если проект уже реализован, этот документ должен быть дополнен разделами:
-   372|
-   373|- фактическая структура файлов;
-   374|- команды установки, запуска, сборки и проверки;
-   375|- список env-переменных;
-   376|- реальные интеграции форм и аналитики;
-   377|- правила добавления новых услуг, марок, городов, кейсов и статей;
-   378|- известные ограничения и технический долг;
-   379|- результаты финальных проверок.
-   380|
-   381|## Статус
-   382|
-   383|Текущий статус: MVP Astro-сайта реализован и проходит `npm run check` / `npm run build`.
-   384|
-   385|## Фактическая Структура После Имплементации
-   386|
-   387|Основные файлы:
-   388|
-   389|```txt
-   390|src/
-   391|  components/
-   392|    forms/LeadForm.tsx
-   393|    sections/Faq.astro
-   394|    sections/HomeHero.astro
-   395|    sections/LeadSection.astro
-   396|    sections/NewsBlock.astro
-   397|    sections/ServiceLanding.astro
-   398|    seo/Breadcrumbs.astro
-   399|    ui/Header.astro
-   400|    ui/Footer.astro
-   401|  content/blog/
-   402|    kak-prohodit-chip-tyuning.mdx
-   403|    egr-dpf-adblue-diagnostika.mdx
-   404|  data/
-   405|    brands.ts
-   406|    cities.ts
-   407|    newsSources.ts
-   408|    prices.ts
-   409|    services.ts
-   410|    site.ts
-   411|  layouts/
-   412|    BaseLayout.astro
-   413|    LandingLayout.astro
-   414|    BlogLayout.astro
-   415|  lib/
-   416|    analytics.ts
-   417|    forms.ts
-   418|    schema.ts
-   419|    seo.ts
-   420|  pages/
-   421|    index.astro
-   422|    [slug].astro
-   423|    api/lead.ts
-   424|    blog/index.astro
-   425|    blog/[slug].astro
-   426|    ceny.astro
-   427|    goroda/[city].astro
-   428|    kontakty.astro
-   429|    marki/[brand].astro
-   430|    raboty.astro
-   431|    robots.txt.ts
-   432|  styles/global.css
-   433|```
-   434|
-   435|Также есть `astro.config.mjs`, `tailwind.config.mjs`, `tsconfig.json`, `package.json`, `.env.example`, `README.md`, `public/og-default.svg` и `public/news-fallback.svg`.
-   436|
-   437|## Команды
-   438|
-   439|```bash
-   440|npm install
-   441|npm run dev
-   442|npm run check
-   443|npm run build
-   444|npm run preview
-   445|```
-   446|
-   447|Последняя проверка после обновления hero-блока главной:
-   448|
-   449|- `npm run check` - 0 errors, 0 warnings, 0 hints;
-   450|- `npm run build` - успешно, новый `HomeHero` собирается без React island и новых зависимостей.
-   451|- Последняя Lighthouse-проверка из предыдущего этапа: Performance 85, Accessibility 96, Best Practices 96, SEO 100.
-   452|
-   453|## Env-Переменные
-   454|
-   455|- `SITE_URL` - canonical URL, по умолчанию `https://dynocore.by`;
-   456|- `LEAD_WEBHOOK_URL` - опциональный server-side webhook для заявок;
-   457|- `PUBLIC_GA4_ID` - опциональный Google Analytics 4;
-   458|- `PUBLIC_GTM_ID` - опциональный Google Tag Manager;
-   459|- `PUBLIC_YANDEX_METRIKA_ID` - опциональная Яндекс Метрика.
-   460|
-   461|## Реализованные Интеграции
-   462|
-   463|- Форма заявки на React island с Zod-валидацией, согласием, honeypot, client-side UTM capture через `sessionStorage`, состояниями успеха/ошибки и событиями аналитики.
-   464|- API endpoint `src/pages/api/lead.ts`: валидирует payload, не отправляет VIN во внешний webhook напрямую, при отсутствии `LEAD_WEBHOOK_URL` пишет безопасную simulated submission в server log.
-   465|- Аналитика: placeholders для GA4, GTM и Яндекс Метрики через public env; форма отправляет submit/error/validation events, CTA/messenger/RSS clicks размечены lightweight tracking attributes.
-   466|- RSS-агрегация: `rss-parser`, список источников в `src/data/newsSources.ts`, нормализация, дедупликация, keyword-фильтр и fallback source-linked previews.
-   467|- SEO: sitemap integration, `robots.txt`, canonical, OpenGraph, JSON-LD `Organization`, `WebSite`, `AutomotiveBusiness`/`AutoRepair`, `Service`, `FAQPage`, `BreadcrumbList`.
-   468|
-   469|## Правила Добавления Контента
-   470|
-   471|- Услуги добавлять в `src/data/services.ts`; каждая услуга должна иметь уникальные `title`, `description`, `h1`, FAQ, related links и осторожные ограничения там, где затрагиваются EGR/DPF/FAP/AdBlue/SCR.
-   472|- Чип-тюнинг публично вести как единую услугу `/chip-tyuning/`; не создавать отдельные service entries для Stage 1/Stage 2.
-   473|- Страницы EGR, DPF/FAP и AdBlue/SCR должны оставаться отдельными, но навигационно и смыслово относиться к категории `Удаление экологии`.
-   474|- Марки добавлять в `src/data/brands.ts`; не копировать текст между марками без уникального блока про двигатели, риски и процесс.
-   475|- Города добавлять в `src/data/cities.ts` только при реальном обслуживании региона.
-   476|- Экспертные статьи добавлять как MDX в `src/content/blog/`; RSS-новости не превращать в индексируемые страницы.
-   477|- Кейсы и отзывы публиковать только после подтверждения реальными данными. Не добавлять `Review` или `AggregateRating` без подтвержденных отзывов на странице.
-   478|
-   479|## Известные Ограничения
-   480|
-   481|- Контактные данные и мессенджеры в `src/data/site.ts` являются стартовыми placeholders и должны быть заменены реальными NAP/каналами перед запуском рекламы или SEO-продвижением.
-   482|- Production POST-заявок требуют runtime. Сейчас подключен `@astrojs/node` standalone; при деплое на Vercel, Netlify или Cloudflare adapter нужно заменить на платформенный.
-   483|- RSS-источники могут быть недоступны на build-time; в этом случае показываются fallback source-linked previews.
-   484|- Реальные фото сервиса, карта, УНП, отзывы, рейтинги и подтвержденные кейсы пока не добавлены.
+# DynoCore — Project Context
+
+## Purpose
+
+SEO-driven lead-generation website for ECU chip-tuning services in Belarus (Russian-language, locale `ru_BY`, default domain `https://dynocore.by`). The goal is to collect leads from car owners who need ECU remapping, diagnostics, EGR/DPF/FAP/AdBlue/SCR solutions or a consultation on safe power gains.
+
+It is a multi-page site, not a single landing page: each commercial intent ranks on its own page.
+
+## Brand and Positioning
+
+- Name: `DynoCore`. Slogan: "Точная настройка мощности. Без лишнего риска."
+- Home H1: "Брось вызов стоку: почувствуй характер двигателя заново."
+- Positioning: engineering ECU calibration with a transparent process, diagnostics before work, a backup of the factory program, and clear warranty terms.
+- Offer: ECU tuning with diagnostics, tuning-potential assessment and a stock-file backup.
+- Tone: professional, confident, technological, understandable for non-experts. No garage kitsch (flames, checkered flags), no unverifiable promises ("safe for any car", "guaranteed fuel savings").
+- Home hero copy constraints: no gain figures (%, hp, Nm), no prices or timings, no specific car brands/models, no guaranteed results. Use abstract wording (diagnostics, response, torque delivery, parameter control, ECU calibration, backup).
+- Visual style: dark, premium, engineering-lab look. Palette (Tailwind tokens): `ink #080B10`, `graphite #111827`, `steel #1E3A5F`, `blue #2F80ED` (main accent), `gold #C8A96A`, `text #E5E7EB`, `muted #9CA3AF`, `success #22C55E`. Fonts: Manrope/Inter (sans), IBM Plex Mono (technical figures). Animations are CSS/SVG only and respect `prefers-reduced-motion`.
+- Home hero (`HomeHero.astro`, "Dyno Command Center"): Astro-only component; a muted decorative before/after SVG chart sits behind the text (`aria-hidden`); CTAs "Обсудить настройку" and "Как проходит настройка"; trust chips.
+
+## Audience
+
+- Owners of diesel and petrol cars lacking torque/response.
+- Owners of VAG, BMW, Mercedes, Audi, Skoda, Volvo, Toyota, Lexus, Ford, Renault, Peugeot/Citroen, Geely/Belgee, Haval, Chery.
+- Commercial-vehicle owners.
+- Customers with EGR, DPF/FAP, AdBlue/SCR issues who need a correct scenario after diagnostics.
+- Users comparing price, safety, reviews and real results.
+
+## SEO and Page Structure
+
+Principle: one keyword group — one unique landing page; no cannibalization between home, services, brands and cities.
+
+Query clusters: chip tuning Belarus/Minsk, ECU flashing, diesel/petrol chip tuning, Stage 1/2 (handled inside the main service page), "удаление экологии" diagnostic cluster (EGR, DPF/FAP, AdBlue/SCR), pricing queries, brand queries.
+
+| URL | Source | Purpose |
+|---|---|---|
+| `/` | `pages/index.astro` | Home, general lead funnel |
+| `/chip-tyuning/` | `data/services.ts` via `pages/[slug].astro` | Main service |
+| `/chip-tyuning-dizel/` | same | Diesel cars |
+| `/chip-tyuning-benzin/` | same | Petrol cars |
+| `/diagnostika-egr/` | same | EGR diagnostics/solutions |
+| `/problemy-dpf-fap/` | same | DPF/FAP diagnostics/solutions |
+| `/diagnostika-adblue-scr/` | same | AdBlue/SCR diagnostics/solutions |
+| `/marki/[brand]/` | `data/brands.ts` | Brand pages (bmw, audi, volkswagen, mercedes) |
+| `/goroda/[city]/` | `data/cities.ts` | City pages (minsk) |
+| `/ceny/` | `data/prices.ts` | Prices |
+| `/raboty/` | `pages/raboty.astro` | Cases |
+| `/blog/`, `/blog/[slug]/` | MDX collection | Expert articles |
+| `/kontakty/` | `pages/kontakty.astro` | Contacts, NAP, messengers |
+| `/robots.txt` | `pages/robots.txt.ts` | Robots |
+| `/sitemap-index.xml` | `@astrojs/sitemap` | Sitemap |
+
+- `/stage-1` and `/stage-2` are 301-style redirects (configured in `astro.config.mjs`) to `/chip-tyuning`. There are no separate Stage 1/Stage 2 service pages or service entries.
+- Main navigation: Чип-тюнинг, Удаление экологии (→ `/diagnostika-egr/`), Цены, Работы, Блог, Контакты. Footer adds Дизель, Бензин, DPF/FAP, AdBlue/SCR.
+- On-page: unique `title`, `description`, `h1`; canonical; OpenGraph (`og:locale`, default image `public/og-default.svg`); FAQ on commercial pages; internal linking; optional `noindex` flag in `BaseLayout`.
+- JSON-LD (`lib/schema.ts`): `Organization`, `WebSite` (with `SearchAction`), `AutoRepair`, `Service`, `FAQPage`, `BreadcrumbList`. `Review`/`AggregateRating` are used only with real reviews on the page (currently none).
+
+## Services and Content Structure
+
+Service pages (`chip-tyuning`, `chip-tyuning-dizel`, `chip-tyuning-benzin`, `diagnostika-egr`, `problemy-dpf-fap`, `diagnostika-adblue-scr`) share a block structure: first screen (service + key benefit), problem, solution, system operating principle, what the customer gets, when it is needed (symptoms), FAQ.
+
+Home page groups services into two blocks: "Программная оптимизация (чип-тюнинг)" (wide card) and "Экологические системы дизеля" (DPF/FAP, EGR, AdBlue/SCR cards with a systems-interaction diagram).
+
+Content should explain: what chip tuning is, its benefits and limits, when it should not be done, the diagnostics/flashing process, the importance of a stock-file backup, price factors, effects on inspection/warranty/engine life, and why DynoCore.
+
+## Lead Funnel
+
+- Primary CTA: "Связаться". Short form (`LeadForm.tsx`): brand, model, engine, year → goal → phone + messenger → optional VIN and comment → mandatory consent.
+- Messenger options: telegram, viber, whatsapp, instagram, phone.
+- UTM parameters captured client-side (`sessionStorage`) and sent with the lead.
+- Anti-spam: honeypot field `website` (must be empty). Turnstile is not implemented.
+- `POST /api/lead` validates with Zod, drops honeypot submissions silently, strips the raw VIN (only `vinProvided` flag is forwarded), then forwards to `LEAD_WEBHOOK_URL`; without it, logs a simulated submission server-side. Webhook failures are logged and do not fail the response.
+- Analytics: GA4, GTM, Yandex Metrika via optional public env IDs; form submit/error/validation events and CTA/messenger/RSS clicks via lightweight tracking attributes.
+
+## News Block (RSS)
+
+"Последние новости в мире чип-тюнинга" (`NewsBlock.astro`, `lib/news.ts`, `data/newsSources.ts`):
+
+- Sources: tuningblog.eu, Viezu, Fast Car, Motor1 (aftermarket tuning), autoevolution (tuning), Auto Onliner.
+- Fetched at build time with `rss-parser` (up to 8 entries per feed), normalized to `NewsItem`, deduplicated by URL, filtered by relevance keywords (ECU, remap, tuning, diesel, DPF, EGR, AdBlue, performance, software, Russian equivalents), limited to 6 by default.
+- Only a short excerpt (≤220 chars), the source name, date and an external "read at source" link are shown; images only from RSS or the local `public/news-fallback.svg`.
+- If feeds fail, three static source-linked fallback items are shown.
+- News items are not indexable pages and are not counted as unique site content.
+
+## Tech Stack
+
+- Astro 5 (`output: 'static'` with `@astrojs/node` in `standalone` mode), TypeScript, Tailwind CSS 3 (`@astrojs/tailwind`, `applyBaseStyles: false`).
+- Content: Astro Content Collections (`blog`, MDX via `@astrojs/mdx`). Schema: `title`, `description`, `pubDate`, optional `updatedDate`, `author` (default "DynoCore"), `tags`.
+- React 19 islands only for interactivity (`LeadForm.tsx`, `MessengerIcon.tsx`).
+- Validation: Zod 4. RSS: `rss-parser`. SEO: `@astrojs/sitemap`.
+- Only `/api/lead` is server-rendered (`prerender = false`); all other pages are prerendered.
+
+## Architecture
+
+```txt
+src/
+  components/{forms,icons,sections,seo,ui}
+  content/blog/*.mdx         content.config.ts (blog collection)
+  data/                      site, services, brands, cities, prices, newsSources
+  layouts/BaseLayout.astro   head, SEO meta, analytics, JSON-LD
+  lib/                       analytics, forms (Zod schema), news, schema, seo
+  pages/                     index, [slug], marki/[brand], goroda/[city], blog/*, ceny, raboty, kontakty, robots.txt, api/lead
+  styles/global.css          global + home-hero-* styles
+public/                      logos, favicon, og-default.svg, news-fallback.svg
+```
+
+Data-driven pages: services, brands and cities are generated from typed arrays in `src/data/`; new entries must have unique content (no copied text between brands; cities only where service is real). `LogoIntro.astro` exists but is not used on the home page.
+
+## Data Model
+
+- `ServicePage` (`data/services.ts`): `slug`, SEO fields (`title`, `description`, `h1`), info blocks, system principle, FAQ (`FaqItem`), related links.
+- `BrandPage` (`data/brands.ts`) and `CityPage` (`data/cities.ts`): `slug`, `name`, SEO fields and unique content blocks.
+- `NewsSource` / `NewsItem` (`data/newsSources.ts`): `name`, `url` / `title`, `url`, `source`, `date`, `excerpt`, optional `image`.
+- Lead (`lib/forms.ts`, `leadSchema`): `brand`, `model`, `engine`, `year` (19xx/20xx), `goal`, `phone`, `messenger`, optional `vin`, `comment` (≤700), `consent` (must be `true`), honeypot `website`, `page`, `utm`.
+- Site config (`data/site.ts`): name, slogan, description, URL, locale, phone, email, address, working hours, messenger links, navigation. Current contact values are placeholders.
+
+## Content and Compliance Constraints
+
+- EGR, DPF/FAP and AdBlue/SCR pages must not promote "removing emissions at any cost". Required framing: diagnostics first; priority on working factory systems for road vehicles; repair, cleaning, replacement, adaptation and software work are distinct scenarios; the outcome depends on vehicle condition, usage and applicable regulations.
+- Never promise passing technical inspection, absence of consequences, permanent fixes, identical results for all cars, or guaranteed figures/timings.
+- Cases, reviews, before/after charts and ratings must be real; no fictional reviews or `AggregateRating` without confirmed data.
+- Aggregated RSS content: no full third-party texts; always show source and link.
+- Personal data: consent required; VIN/photo of registration papers optional with an explanation; VIN is not forwarded to the webhook.
+- Trust elements to add when available: УНП, address, map, working hours, service/equipment photos, real reviews, warranty terms with exclusions, real logs/results.
+
+## Environment Variables
+
+`SITE_URL` (canonical URL, default `https://dynocore.by`), `LEAD_WEBHOOK_URL`, `PUBLIC_GA4_ID`, `PUBLIC_GTM_ID`, `PUBLIC_YANDEX_METRIKA_ID` — all optional.
+
+## Lighthouse (local preview)
+
+Performance 85, Accessibility 96, Best Practices 96, SEO 100.
+
+## Known Limitations
+
+- Contacts, messengers and address in `src/data/site.ts` are placeholders (phone `+375 29 000-00-00`, address "уточняется").
+- Real service photos, map, УНП, reviews, ratings and verified cases are not yet added.
+- RSS sources may be unavailable at build time; fallback previews are then shown.
+- `/api/lead` needs a server runtime (Node adapter); static-only hosting cannot accept leads.

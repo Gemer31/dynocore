@@ -1,4 +1,4 @@
----
+﻿---
 import LeadSection from '../components/sections/LeadSection.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { priceRows } from '../data/prices';
@@ -17,30 +17,29 @@ import { breadcrumbSchema, serviceSchema } from '../lib/schema';
     ])
   ]}
 >
-  <section class="section pt-12">
+  <section class="pb-10 pt-10 md:pb-14 md:pt-16">
     <div class="container">
-      <p class="eyebrow">Стоимость</p>
-      <h1 class="mt-4 max-w-4xl text-4xl font-extrabold md:text-6xl">Цены зависят от ЭБУ, двигателя и состояния автомобиля</h1>
-      <p class="mt-6 max-w-3xl text-lg leading-8 text-muted">
+      <p class="eyebrow hero-rise">Стоимость</p>
+      <h1 class="display hero-rise hero-rise--2 mt-5 max-w-4xl !text-[clamp(2.1rem,5.4vw,4rem)]">Цены зависят от ЭБУ, двигателя и состояния автомобиля</h1>
+      <p class="lead hero-rise hero-rise--3 mt-6 max-w-3xl">
         Мы даем предварительный расчет по данным авто, но не называем гарантированные цифры прироста до диагностики. Ниже - безопасные ориентиры без скрытых обещаний.
       </p>
     </div>
   </section>
 
-  <section class="container pb-12">
-    <div class="overflow-hidden rounded-3xl border border-white/10">
+  <section class="container pb-14">
+    <div class="cells reveal">
       {priceRows.map((row) => (
-        <div class="grid gap-3 border-b border-white/10 bg-graphite/60 p-5 last:border-b-0 md:grid-cols-[1fr_180px_1.3fr]">
-          <strong>{row.service}</strong>
-          <span class="font-mono text-gold">{row.price}</span>
+        <div class="cell grid gap-2 md:grid-cols-[1fr_200px_1.3fr] md:gap-6">
+          <strong class="font-semibold">{row.service}</strong>
+          <span class="mono text-gold">{row.price}</span>
           <span class="text-sm leading-6 text-muted">{row.note}</span>
         </div>
       ))}
     </div>
-    <p class="mt-5 text-sm leading-6 text-muted">
+    <p class="mt-5 max-w-3xl text-sm leading-6 text-muted">
       Цена может измениться после диагностики, если обнаружены неисправности или требуется дополнительный доступ к блоку управления.
     </p>
   </section>
-
   <LeadSection />
 </BaseLayout>

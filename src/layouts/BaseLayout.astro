@@ -1,10 +1,12 @@
----
+﻿---
 import Footer from '../components/ui/Footer.astro';
 import Header from '../components/ui/Header.astro';
 import { siteConfig } from '../data/site';
 import { automotiveBusinessSchema, organizationSchema, websiteSchema, type JsonLd } from '../lib/schema';
 import { absoluteUrl, canonicalPath } from '../lib/seo';
 import '../styles/global.css';
+import sansCyrillic from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-cyrillic-wght-normal.woff2?url';
+import sansLatin from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url';
 
 type Props = {
   title: string;
@@ -13,6 +15,7 @@ type Props = {
   image?: string;
   jsonLd?: JsonLd[];
   noindex?: boolean;
+  ogType?: 'website' | 'article';
 };
 
 const {
@@ -21,7 +24,8 @@ const {
   canonical = Astro.url.pathname,
   image = '/og-default.svg',
   jsonLd = [],
-  noindex = false
+  noindex = false,
+  ogType = 'website'
 } = Astro.props;
 
 const canonicalUrl = absoluteUrl(canonicalPath(canonical));
@@ -40,11 +44,15 @@ const yandexId = import.meta.env.PUBLIC_YANDEX_METRIKA_ID;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#080B10" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={sansCyrillic} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansLatin} as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <link rel="canonical" href={canonicalUrl} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content={siteConfig.locale} />
     <meta property="og:site_name" content={siteConfig.name} />
     <meta property="og:title" content={title} />
@@ -52,6 +60,9 @@ const yandexId = import.meta.env.PUBLIC_YANDEX_METRIKA_ID;
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
     {gtmId && (
       <script is:inline define:vars={{ gtmId }}>
@@ -109,9 +120,27 @@ const yandexId = import.meta.env.PUBLIC_YANDEX_METRIKA_ID;
       </noscript>
     )}
     <Header />
-    <main>
+    <main id="main">
       <slot />
     </main>
     <Footer />
+    <script is:inline>
+      (function () {
+        var items = document.querySelectorAll('.reveal');
+        if (!items.length) return;
+        if (!('IntersectionObserver' in window)) {
+          items.forEach(function (el) { el.classList.add('is-in'); });
+          return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+        items.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
   </body>
 </html>

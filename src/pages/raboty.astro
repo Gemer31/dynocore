@@ -1,4 +1,4 @@
----
+﻿---
 import LeadSection from '../components/sections/LeadSection.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { breadcrumbSchema } from '../lib/schema';
@@ -15,27 +15,26 @@ import { breadcrumbSchema } from '../lib/schema';
     ])
   ]}
 >
-  <section class="section pt-12">
+  <section class="pb-10 pt-10 md:pb-14 md:pt-16">
     <div class="container">
-      <p class="eyebrow">Кейсы</p>
-      <h1 class="mt-4 max-w-4xl text-4xl font-extrabold md:text-6xl">Реальные работы появятся после подтвержденных проектов</h1>
-      <p class="mt-6 max-w-3xl text-lg leading-8 text-muted">
+      <p class="eyebrow hero-rise">Кейсы</p>
+      <h1 class="display hero-rise hero-rise--2 mt-5 max-w-4xl !text-[clamp(2.1rem,5.4vw,4rem)]">Реальные работы появятся после подтвержденных проектов</h1>
+      <p class="lead hero-rise hero-rise--3 mt-6 max-w-3xl">
         Мы не публикуем вымышленные отзывы, рейтинги или графики до/после. Сейчас раздел содержит шаблоны того, как будут оформляться подтвержденные работы.
       </p>
     </div>
   </section>
 
-  <section class="container pb-12">
-    <div class="grid gap-4 md:grid-cols-3">
+  <section class="container pb-14">
+    <div class="cells reveal md:grid-cols-3">
       {['Автомобиль и двигатель', 'Исходная диагностика', 'Подтвержденный результат'].map((item) => (
-        <div class="glass rounded-3xl p-6">
-          <p class="text-sm font-bold text-gold">Шаблон</p>
-          <h2 class="mt-3 text-xl font-extrabold">{item}</h2>
+        <div class="cell">
+          <p class="eyebrow">Шаблон</p>
+          <h2 class="h-card mt-4">{item}</h2>
           <p class="mt-3 text-sm leading-6 text-muted">Будет заполнено только реальными данными клиента, логами, фото или подтвержденной историей работ.</p>
         </div>
       ))}
     </div>
   </section>
-
   <LeadSection />
 </BaseLayout>

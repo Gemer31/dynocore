@@ -1,39 +1,74 @@
 # DynoCore Website
 
-Astro + TypeScript + Tailwind lead-generation site for DynoCore chip-tuning services in Belarus. The site pre-renders content pages and uses the Astro Node adapter for the live `/api/lead` POST endpoint.
+Astro + TypeScript + Tailwind site. Pages are prerendered; the `/api/lead` endpoint runs on the Node adapter (standalone). Project background (brand, SEO, content rules) is in [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).
 
-## Commands
+## Requirements
+
+- Node.js 20.19+ or 22.12+ (Astro 5 requires a current LTS; `package.json` has no `engines` field)
+- npm 9+
+
+## Install
 
 ```bash
 npm install
-npm run dev
-npm run check
-npm run build
-npm run preview
+cp .env.example .env   # optional; PowerShell: Copy-Item .env.example .env
 ```
 
-## Structure
+## Commands
 
-- `src/data/` contains service, brand, city, price, news source and site config.
-- `src/pages/[slug].astro`, `src/pages/marki/[brand].astro` and `src/pages/goroda/[city].astro` generate data-driven landing pages.
-- `src/content/blog/` contains MDX expert articles.
-- `src/components/forms/LeadForm.tsx` handles client validation, UTM capture, consent and form states.
-- `src/pages/api/lead.ts` validates submissions and posts to an optional webhook or logs a safe simulation.
+| Command | Description |
+|---|---|
+| `npm run dev` | Dev server at `http://localhost:4321` |
+| `npm run check` | Type and Astro diagnostics (`astro check`) |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Preview the built site locally |
 
-## Environment
+## Environment Variables
 
-Copy `.env.example` to `.env` when needed.
+Defined in `.env.example`; all are optional.
 
-- `SITE_URL` - canonical site URL, defaults to `https://dynocore.by`.
-- `LEAD_WEBHOOK_URL` - optional server-side lead webhook. If empty, `/api/lead` validates and logs a safe simulated submission.
-- `PUBLIC_GA4_ID` - optional GA4 ID.
-- `PUBLIC_GTM_ID` - optional Google Tag Manager ID.
-- `PUBLIC_YANDEX_METRIKA_ID` - optional Yandex Metrika counter ID.
+| Variable | Description |
+|---|---|
+| `SITE_URL` | Canonical site URL (default `https://dynocore.by`). Build-time. |
+| `LEAD_WEBHOOK_URL` | Server-side webhook receiving leads. If empty, `/api/lead` validates and logs a simulated submission. |
+| `PUBLIC_GA4_ID` | Google Analytics 4 ID. Build-time. |
+| `PUBLIC_GTM_ID` | Google Tag Manager ID. Build-time. |
+| `PUBLIC_YANDEX_METRIKA_ID` | Yandex Metrika counter ID. Build-time. |
 
-## Implementation Notes
+`PUBLIC_*` and `SITE_URL` are applied at build, so rebuild after changing them.
 
-- RSS news are source-linked previews only. They are not copied as indexable article pages.
-- Reviews, ratings and case results are intentionally omitted until real verified data exists.
-- EGR/DPF/AdBlue copy is framed around diagnostics and compliant solutions after inspection, without promises about inspection results or illegal removal.
-- The default production build targets Node standalone output. Swap the adapter if deploying to Vercel, Netlify or Cloudflare Pages Functions.
-- Lighthouse on local preview: Performance 85, Accessibility 96, Best Practices 96, SEO 100.
+## Build and Production Run
+
+```bash
+npm run build
+HOST=0.0.0.0 PORT=4321 node ./dist/server/entry.mjs
+```
+
+Set `LEAD_WEBHOOK_URL` in the runtime environment. Static assets are served from `dist/client/` by the standalone server. RSS news are fetched at build time, so rebuild periodically to refresh them.
+
+## Deploy / Adapter Swap
+
+The default adapter is `@astrojs/node` (`mode: 'standalone'`) in `astro.config.mjs`. It works on any Node host, VPS or container.
+
+To deploy elsewhere (Vercel, Netlify, Cloudflare), replace the adapter, since the lead endpoint needs server rendering:
+
+```bash
+npm uninstall @astrojs/node
+npx astro add vercel   # or netlify / cloudflare
+```
+
+Then update the `adapter` field in `astro.config.mjs` (`output: 'static'` stays; `/api/lead` opts out via `prerender = false`).
+
+## Folder Structure
+
+```txt
+src/
+  components/   forms, icons, sections, seo, ui
+  content/      MDX blog articles (+ content.config.ts)
+  data/         site config, services, brands, cities, prices, news sources
+  layouts/      BaseLayout.astro
+  lib/          analytics, forms (Zod), news (RSS), schema, seo
+  pages/        routes, robots.txt, api/lead
+  styles/       global.css
+public/         logos, favicon, OG and fallback images
+```

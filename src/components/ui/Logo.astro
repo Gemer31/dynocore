@@ -1,4 +1,4 @@
----
+﻿---
 import { siteConfig } from '../../data/site';
 
 type Props = {
@@ -7,7 +7,7 @@ type Props = {
 };
 
 const { showTagline = false, muted = false } = Astro.props;
-const logoSrc = '/dynocore-logo-transparent.png';
+const logoSrc = '/dynocore-logo-header.webp';
 ---
 
 <span class="inline-flex items-center">
@@ -15,10 +15,12 @@ const logoSrc = '/dynocore-logo-transparent.png';
     <img
       src={logoSrc}
       alt="DynoCore"
-      width="1363"
-      height="329"
-      class={`h-auto w-44 sm:w-56 ${muted ? 'opacity-70 brightness-90 saturate-75' : 'drop-shadow-[0_0_16px_rgba(47,128,237,0.36)]'}`}
+      width="352"
+      height="85"
+      class={`h-auto w-36 sm:w-44 ${muted ? 'opacity-70' : ''}`}
       decoding="async"
+      fetchpriority={muted ? 'low' : 'high'}
+      loading={muted ? 'lazy' : 'eager'}
     />
     {showTagline && <span class="mt-1 hidden text-xs leading-4 text-muted sm:block">{siteConfig.slogan}</span>}
   </span>

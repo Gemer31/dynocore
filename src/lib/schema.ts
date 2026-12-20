@@ -19,12 +19,25 @@ export const websiteSchema = (): JsonLd => ({
   '@type': 'WebSite',
   name: siteConfig.name,
   url: siteConfig.url,
+  inLanguage: 'ru-BY'
+});
+
+export const blogPostingSchema = (post: {
+  title: string;
+  description: string;
+  path: string;
+  datePublished: string;
+  author: string;
+}): JsonLd => ({
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.description,
+  datePublished: post.datePublished,
   inLanguage: 'ru-BY',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: `${siteConfig.url}/?q={search_term_string}`,
-    'query-input': 'required name=search_term_string'
-  }
+  mainEntityOfPage: absoluteUrl(post.path),
+  author: { '@type': post.author === siteConfig.name ? 'Organization' : 'Person', name: post.author },
+  publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url }
 });
 
 export const automotiveBusinessSchema = (): JsonLd => ({

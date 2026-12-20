@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { CallChannelIcon, MessengerIcon, messengerLabels } from '../icons/MessengerIcon';
 import { readUtmParams, trackEvent } from '../../lib/analytics';
 import { leadSchema } from '../../lib/forms';
@@ -93,15 +93,12 @@ export default function LeadForm() {
   };
 
   const inputClass =
-    'focus-ring w-full rounded-xl border border-white/10 bg-ink/70 px-4 py-3 text-sm text-text placeholder:text-muted/70 transition focus:border-blue';
+    'focus-ring w-full rounded border border-white/10 bg-ink/70 px-4 py-3 text-base text-text placeholder:text-muted/70 transition-colors focus:border-blue md:text-sm';
 
   return (
-    <form id="lead-form" className="glass rounded-3xl p-5 md:p-7" onSubmit={submit} noValidate>
+    <form id="lead-form" className="panel panel--ticks p-5 md:p-8" onSubmit={submit} noValidate>
       <div className="mb-6">
-        <h2 className="mt-2 text-2xl font-extrabold text-text md:text-3xl">Оставить заявку</h2>
-        <p className="mt-3 text-sm leading-6 text-muted">
-          Обычно отвечаем в рабочее время в течение 15 минут.
-        </p>
+        <h2 className="text-2xl font-semibold tracking-tight text-text md:text-3xl">Оставить заявку</h2>
       </div>
 
       <input
@@ -151,7 +148,7 @@ export default function LeadForm() {
             ).map(({ value, messenger }) => (
               <label
                 key={value}
-                className={`focus-ring inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border transition ${
+                className={`focus-ring inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded border transition-colors ${
                   values.messenger === value ? 'border-blue bg-blue/15 text-blue' : 'border-white/10 text-muted hover:border-white/20 hover:text-text'
                 }`}
               >
@@ -168,7 +165,7 @@ export default function LeadForm() {
               </label>
             ))}
             <label
-              className={`focus-ring inline-flex h-11 min-w-[7.5rem] cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 transition ${
+              className={`focus-ring inline-flex h-11 min-w-[7.5rem] cursor-pointer items-center justify-center gap-2 rounded border px-3 transition-colors ${
                 values.messenger === 'phone' ? 'border-blue bg-blue/15 text-blue' : 'border-white/10 text-muted hover:border-white/20 hover:text-text'
               }`}
             >
@@ -181,7 +178,7 @@ export default function LeadForm() {
                 onChange={() => updateField('messenger', 'phone')}
               />
               <CallChannelIcon className="h-5 w-5 shrink-0" />
-              <span className="text-xs font-bold text-text">{messengerLabels.phone}</span>
+              <span className="text-xs font-semibold text-text">{messengerLabels.phone}</span>
             </label>
           </div>
           {errors.messenger && <span className="mt-1 block text-xs text-red-300">{errors.messenger}</span>}
@@ -205,14 +202,14 @@ export default function LeadForm() {
       {errors.consent && <span className="mt-1 block text-xs text-red-300">{errors.consent}</span>}
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <button className="focus-ring rounded-full bg-blue px-6 py-3 text-sm font-extrabold text-white shadow-glow transition hover:bg-blue/90 disabled:cursor-not-allowed disabled:opacity-70" disabled={status === 'loading'}>
+        <button className="btn btn--primary focus-ring disabled:cursor-not-allowed disabled:opacity-70" disabled={status === 'loading'}>
           {status === 'loading' ? 'Отправляем...' : 'Отправить'}
         </button>
         <p className="text-xs leading-5 text-muted">Форма защищена honeypot-полем. Внешние CRM/боты подключаются через env без хранения секретов на клиенте.</p>
       </div>
 
       {message && (
-        <p className={`mt-4 rounded-xl border px-4 py-3 text-sm ${status === 'success' ? 'border-success/30 bg-success/10 text-green-200' : 'border-red-300/30 bg-red-950/30 text-red-200'}`} aria-live="polite">
+        <p className={`mt-4 rounded border px-4 py-3 text-sm ${status === 'success' ? 'border-success/30 bg-success/10 text-green-200' : 'border-red-300/30 bg-red-950/30 text-red-200'}`} aria-live="polite">
           {message}
         </p>
       )}

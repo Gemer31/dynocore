@@ -19,65 +19,70 @@ const detailBlocks = [
 
 <Breadcrumbs items={[{ href: `/${page.slug}/`, label: page.h1 }]} />
 
-<section class="section pt-10">
-  <div class="container grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-    <div>
-      <p class="eyebrow">{page.eyebrow}</p>
-      <h1 class="mt-4 text-4xl font-extrabold leading-tight md:text-6xl">{page.h1}</h1>
-      <p class="mt-6 max-w-3xl text-lg leading-8 text-muted">{page.intro}</p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href="#lead-form" class="focus-ring rounded-full bg-blue px-6 py-3 text-sm font-extrabold text-white shadow-glow transition hover:bg-blue/90" data-analytics-event="lead_cta_click" data-analytics-label={`service_${page.slug}`}>{page.cta}</a>
-        <a href="/ceny/" class="focus-ring rounded-full border border-white/10 px-6 py-3 text-sm font-extrabold text-text transition hover:border-gold/60">Цены и расчет</a>
+<section class="pb-12 pt-8 md:pb-20 md:pt-12">
+  <div class="container grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
+    <div class="min-w-0">
+      <p class="eyebrow hero-rise">{page.eyebrow}</p>
+      <h1 class="display hero-rise hero-rise--2 mt-5 !text-[clamp(2.1rem,5.4vw,4rem)]">{page.h1}</h1>
+      <p class="lead hero-rise hero-rise--3 mt-6 max-w-2xl">{page.intro}</p>
+      <div class="hero-rise hero-rise--3 mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="#lead-form" class="btn btn--primary focus-ring" data-analytics-event="lead_cta_click" data-analytics-label={`service_${page.slug}`}>{page.cta}</a>
+        <a href="/ceny/" class="btn btn--ghost focus-ring">Цены и расчет</a>
       </div>
     </div>
 
-    <div class="glass group relative overflow-hidden rounded-3xl p-3 transition hover:-translate-y-1 hover:border-blue/40">
+    <div class="panel panel--ticks media-zoom hero-rise hero-rise--2 overflow-hidden">
       {page.image && page.imageAlt && (
-        <img
-          class="h-full min-h-[27rem] w-full rounded-[1.35rem] object-cover opacity-75 transition duration-500 group-hover:scale-105"
-          src={page.image}
-          alt={page.imageAlt}
-          loading="eager"
-          decoding="async"
-        />
+        <div class="relative h-56 overflow-hidden sm:h-72">
+          <img
+            class="h-full w-full object-cover opacity-70"
+            src={page.image}
+            alt={page.imageAlt}
+            width="1000"
+            height="600"
+            loading="eager"
+            decoding="async"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent" aria-hidden="true"></div>
+        </div>
       )}
-      <div class="absolute inset-3 rounded-[1.35rem] bg-gradient-to-t from-ink via-ink/70 to-ink/10"></div>
-      <div class="absolute inset-x-7 bottom-7">
-        <p class="text-sm font-bold text-gold">Что входит</p>
-        <ul class="mt-5 space-y-3">
+      <div class="p-5 sm:p-6">
+        <p class="eyebrow">Что входит</p>
+        <ul class="row-list mt-3">
           {page.bullets.map((item) => (
-            <li class="flex gap-3 rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm leading-6 text-muted backdrop-blur-md">
-              <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-success"></span>
+            <li>
+              <span class="tick tick--ok" aria-hidden="true"></span>
               <span>{item}</span>
             </li>
           ))}
         </ul>
       </div>
-      <div class="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-blue/20 blur-3xl" aria-hidden="true"></div>
     </div>
   </div>
 </section>
 
 {(page.problem || page.solution) && (
-  <section class="section bg-graphite/35">
-    <div class="container grid gap-4 lg:grid-cols-2">
-      {detailBlocks.map(({ label, block }) => (
-        <article class="glass rounded-3xl p-6">
-          <p class="eyebrow">{label}</p>
-          <h2 class="mt-3 text-2xl font-extrabold md:text-3xl">{block.title}</h2>
-          <p class="mt-4 text-sm leading-7 text-muted">{block.description}</p>
-          {block.items && (
-            <ul class="mt-5 grid gap-3">
-              {block.items.map((item) => (
-                <li class="flex gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm leading-6 text-muted">
-                  <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue"></span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </article>
-      ))}
+  <section class="section section--tint">
+    <div class="container">
+      <div class="cells reveal lg:grid-cols-2">
+        {detailBlocks.map(({ label, block }) => (
+          <article class="cell !p-6 md:!p-8">
+            <p class="eyebrow">{label}</p>
+            <h2 class="h-section mt-4 !text-2xl md:!text-3xl">{block.title}</h2>
+            <p class="mt-4 text-[0.9375rem] leading-7 text-muted">{block.description}</p>
+            {block.items && (
+              <ul class="row-list mt-5">
+                {block.items.map((item) => (
+                  <li>
+                    <span class="tick" aria-hidden="true"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 )}
@@ -85,43 +90,38 @@ const detailBlocks = [
 {systemPrinciple && (
   <section class="section">
     <div class="container">
-      <p class="eyebrow">Принцип работы системы</p>
-      <div class="mt-3 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-        <div>
-          <h2 class="text-3xl font-extrabold md:text-4xl">{systemPrinciple.title}</h2>
-          <p class="mt-4 text-sm leading-7 text-muted">{systemPrinciple.description}</p>
+      <p class="eyebrow reveal">Принцип работы системы</p>
+      <div class="mt-5 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16">
+        <div class="reveal">
+          <h2 class="h-section">{systemPrinciple.title}</h2>
+          <p class="mt-4 text-[0.9375rem] leading-7 text-muted">{systemPrinciple.description}</p>
         </div>
-        <div class="glass rounded-3xl p-5">
-          <div class="grid gap-3 md:grid-cols-3">
-            {systemPrinciple.flow.map((step, index) => (
-              <div class="relative rounded-2xl border border-white/10 bg-white/5 p-4 text-sm font-bold leading-6 text-text">
-                <span class="font-mono text-xs text-blue">0{index + 1}</span>
-                <p class="mt-2">{step}</p>
-                {index < systemPrinciple.flow.length - 1 && (
-                  <span class="absolute -bottom-3 left-1/2 hidden -translate-x-1/2 text-blue md:-right-3 md:left-auto md:top-1/2 md:block md:-translate-y-1/2 md:translate-x-0" aria-hidden="true">→</span>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
+        <ol class="cells reveal md:grid-cols-3" style="--i:1">
+          {systemPrinciple.flow.map((step, index) => (
+            <li class="cell relative">
+              <span class="mono text-xs text-blue">0{index + 1}</span>
+              <p class="mt-3 text-[0.9375rem] font-medium leading-6 text-text">{step}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   </section>
 )}
 
 {(page.outcomes || page.symptoms) && (
-  <section class="section bg-graphite/35">
-    <div class="container grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+  <section class="section section--tint">
+    <div class="container grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
       {page.outcomes && (
-        <div>
+        <div class="reveal">
           <p class="eyebrow">Что получит клиент</p>
-          <h2 class="mt-3 text-3xl font-extrabold md:text-4xl">{page.outcomes.title}</h2>
-          <p class="mt-4 text-sm leading-7 text-muted">{page.outcomes.description}</p>
+          <h2 class="h-section mt-4">{page.outcomes.title}</h2>
+          <p class="mt-4 text-[0.9375rem] leading-7 text-muted">{page.outcomes.description}</p>
           {page.outcomes.items && (
-            <ul class="mt-6 grid gap-3">
+            <ul class="row-list mt-5">
               {page.outcomes.items.map((item) => (
-                <li class="flex gap-3 rounded-2xl border border-success/20 bg-success/10 px-4 py-3 text-sm leading-6 text-muted">
-                  <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-success"></span>
+                <li>
+                  <span class="tick tick--ok" aria-hidden="true"></span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -130,14 +130,14 @@ const detailBlocks = [
         </div>
       )}
       {page.symptoms && (
-        <aside class="glass rounded-3xl p-6">
+        <aside class="panel reveal self-start p-6" style="--i:1">
           <p class="eyebrow">Когда это нужно делать</p>
-          <h2 class="mt-3 text-2xl font-extrabold md:text-3xl">{page.symptoms.title}</h2>
-          <p class="mt-4 text-sm leading-7 text-muted">{page.symptoms.description}</p>
+          <h2 class="mt-4 text-2xl font-semibold leading-tight tracking-tight">{page.symptoms.title}</h2>
+          <p class="mt-4 text-[0.9375rem] leading-7 text-muted">{page.symptoms.description}</p>
           {page.symptoms.items && (
-            <ul class="mt-5 grid gap-3">
+            <ul class="row-list mt-4">
               {page.symptoms.items.map((item) => (
-                <li class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm leading-6 text-muted">{item}</li>
+                <li>{item}</li>
               ))}
             </ul>
           )}
@@ -148,15 +148,15 @@ const detailBlocks = [
 )}
 
 {!hasDetailedLanding && (
-  <section class="section bg-graphite/35">
-    <div class="container grid gap-8 lg:grid-cols-2">
-      <div>
+  <section class="section section--tint">
+    <div class="container grid gap-8 lg:grid-cols-2 lg:gap-16">
+      <div class="reveal">
         <p class="eyebrow">Подход DynoCore</p>
-        <h2 class="mt-3 text-3xl font-extrabold md:text-4xl">Настройка начинается с состояния автомобиля</h2>
+        <h2 class="h-section mt-4">Настройка начинается с состояния автомобиля</h2>
       </div>
-      <div class="grid gap-4">
+      <div class="cells reveal" style="--i:1">
         {page.benefits.map((item) => (
-          <div class="glass rounded-2xl p-5 text-sm leading-6 text-muted">{item}</div>
+          <div class="cell text-[0.9375rem] leading-6 text-muted">{item}</div>
         ))}
       </div>
     </div>
@@ -165,32 +165,32 @@ const detailBlocks = [
 
 {page.caution && (
   <section class="container py-8">
-    <div class="rounded-3xl border border-gold/30 bg-gold/10 p-6 text-sm leading-7 text-amber-100">
+    <div class="reveal rounded border border-gold/30 border-l-[3px] bg-gold/[0.06] p-5 text-sm leading-7 text-text md:p-6">
       <strong class="text-gold">Важное ограничение:</strong> {page.caution}
     </div>
   </section>
 )}
 
 {page.contentBlock && (
-  <section class="section bg-graphite/35">
+  <section class="section section--tint">
     <div class="container">
-      <p class="eyebrow">{page.contentBlock.eyebrow}</p>
-      <div class="mt-3 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+      <div class="section-head reveal">
         <div>
-          <h2 class="text-3xl font-extrabold md:text-4xl">{page.contentBlock.title}</h2>
-          <p class="mt-4 text-sm leading-7 text-muted">{page.contentBlock.intro}</p>
+          <p class="eyebrow">{page.contentBlock.eyebrow}</p>
+          <h2 class="h-section mt-4">{page.contentBlock.title}</h2>
         </div>
-        <div class="grid gap-4 sm:grid-cols-3">
-          {page.contentBlock.items.map((item) => (
-            <article class="glass rounded-2xl p-5">
-              <h3 class="text-base font-extrabold text-text">{item.title}</h3>
-              <p class="mt-3 text-sm leading-6 text-muted">{item.description}</p>
-            </article>
-          ))}
-        </div>
+        <p class="lead !text-[0.9375rem]">{page.contentBlock.intro}</p>
+      </div>
+      <div class="cells reveal sm:grid-cols-3" style="--i:1">
+        {page.contentBlock.items.map((item) => (
+          <article class="cell">
+            <h3 class="h-card">{item.title}</h3>
+            <p class="mt-3 text-sm leading-6 text-muted">{item.description}</p>
+          </article>
+        ))}
       </div>
       {page.contentBlock.note && (
-        <p class="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5 text-sm leading-7 text-muted">{page.contentBlock.note}</p>
+        <p class="reveal mt-6 rounded border border-white/10 bg-white/[0.03] p-5 text-sm leading-7 text-muted">{page.contentBlock.note}</p>
       )}
     </div>
   </section>
@@ -198,25 +198,29 @@ const detailBlocks = [
 
 <section class="section">
   <div class="container">
-    <p class="eyebrow">Процесс</p>
-    <h2 class="mt-3 text-3xl font-extrabold md:text-4xl">Как проходит работа</h2>
-    <div class="mt-8 grid gap-4 md:grid-cols-5">
-      {page.process.map((item, index) => (
-        <div class="glass rounded-2xl p-5">
-          <span class="font-mono text-sm text-blue">0{index + 1}</span>
-          <p class="mt-4 text-sm leading-6 text-muted">{item}</p>
-        </div>
-      ))}
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Процесс</p>
+        <h2 class="h-section mt-4">Как проходит работа</h2>
+      </div>
     </div>
+    <ol class="cells reveal md:grid-cols-5" style="--i:1">
+      {page.process.map((item, index) => (
+        <li class="cell">
+          <span class="mono text-sm text-blue">0{index + 1}</span>
+          <p class="mt-4 text-sm leading-6 text-muted">{item}</p>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
 
-<section class="container pb-10">
-  <div class="glass rounded-3xl p-6">
+<section class="border-t border-white/10 py-8">
+  <div class="container reveal grid gap-4 md:grid-cols-[auto_1fr] md:items-center md:gap-8">
     <p class="eyebrow">Связанные страницы</p>
-    <div class="mt-4 flex flex-wrap gap-3">
+    <div class="flex flex-wrap gap-2">
       {page.related.map((item) => (
-        <a class="focus-ring rounded-full border border-white/10 px-4 py-2 text-sm font-bold text-text transition hover:border-blue/50" href={item.href}>{item.label}</a>
+        <a class="btn btn--ghost btn--sm focus-ring" href={item.href}>{item.label}</a>
       ))}
     </div>
   </div>

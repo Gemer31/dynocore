@@ -14,8 +14,8 @@ export default {
         success: '#22C55E'
       },
       fontFamily: {
-        sans: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
-        mono: ['IBM Plex Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+        sans: ['Plex Sans', 'Plex Sans Fallback', 'system-ui', 'sans-serif'],
+        mono: ['Plex Mono', 'Plex Mono Fallback', 'ui-monospace', 'SFMono-Regular', 'monospace']
       },
       boxShadow: {
         glow: '0 0 40px rgba(47, 128, 237, 0.18)',
