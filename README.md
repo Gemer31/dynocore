@@ -65,7 +65,7 @@ Then update the `adapter` field in `astro.config.mjs` (`output: 'static'` stays;
 src/
   components/   forms, icons, sections, seo, ui
   content/      MDX blog articles (+ content.config.ts)
-  data/         site config, services, brands, cities, prices, news sources
+  data/         site config, services, cities, prices, news sources
   layouts/      BaseLayout.astro
   lib/          analytics, forms (Zod), news (RSS), schema, seo
   pages/        routes, robots.txt, api/lead

@@ -83,7 +83,7 @@ export default function LeadForm() {
       }
       setErrors(nextErrors);
       setStatus('error');
-      setMessage('Проверьте выделенные поля формы.');
+      setMessage('Проверьте поля с ошибками.');
       trackEvent({ name: 'lead_form_validation_error' });
 
       const firstInvalid = fieldOrder.find((name) => nextErrors[name]);
@@ -111,7 +111,7 @@ export default function LeadForm() {
       trackEvent({ name: 'lead_form_submit', params: { goal: parsed.data.goal } });
     } catch (error) {
       setStatus('error');
-      setMessage(error instanceof Error ? error.message : 'Не удалось отправить заявку. Напишите в мессенджер.');
+      setMessage(error instanceof Error ? error.message : 'Не удалось отправить заявку. Напишите нам в мессенджер.');
       trackEvent({ name: 'lead_form_error' });
     }
   };
@@ -161,7 +161,7 @@ export default function LeadForm() {
               <span className="tick tick--ok" aria-hidden="true"></span>Уточним, что нужно для диагностики.
             </li>
           </ol>
-          <p className="mt-5 text-[0.9375rem] leading-6 text-muted">Если хотите ускорить, можно написать нам самим:</p>
+          <p className="mt-5 text-[0.9375rem] leading-6 text-muted">Или напишите нам сами:</p>
           <a className="btn btn--primary focus-ring mt-3" href={followUp.href} data-analytics-event="messenger_click" data-analytics-label="lead_success_messenger">
             {followUp.label}
           </a>
@@ -172,7 +172,7 @@ export default function LeadForm() {
             <h2 id="lead-form-title" className="text-2xl font-semibold tracking-tight text-text md:text-3xl">
               Оставить заявку
             </h2>
-            <p className="mt-2 text-sm text-muted">Обязательные поля отмечены звездочкой. Остальное можно уточнить позже.</p>
+            <p className="mt-2 text-sm text-muted">Поля со звездочкой обязательны. Остальное можно уточнить позже.</p>
           </div>
 
           <input
@@ -229,7 +229,7 @@ export default function LeadForm() {
                 autoComplete="off"
               />
               <span id={`${fieldId('engine')}-hint`} className={hintClass}>
-                Можно уточнить позже
+                Объем и тип мотора, если известны
               </span>
               {fieldError('engine')}
             </div>
@@ -247,7 +247,7 @@ export default function LeadForm() {
                 autoComplete="off"
               />
               <span id={`${fieldId('year')}-hint`} className={hintClass}>
-                Можно уточнить позже
+                Год выпуска автомобиля
               </span>
               {fieldError('year')}
             </div>
@@ -285,7 +285,7 @@ export default function LeadForm() {
                 required
               />
               <span id={`${fieldId('phone')}-hint`} className={hintClass}>
-                На него позвоним или напишем в выбранный мессенджер
+                Позвоним или напишем в выбранный мессенджер
               </span>
               {fieldError('phone')}
             </div>
@@ -348,9 +348,9 @@ export default function LeadForm() {
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
             <button className="btn btn--primary focus-ring disabled:cursor-not-allowed disabled:opacity-70" disabled={status === 'loading'}>
-              {status === 'loading' ? 'Отправляем...' : 'Отправить'}
+              {status === 'loading' ? 'Отправляем...' : 'Отправить заявку'}
             </button>
-            <p className="text-sm leading-5 text-muted">Свяжемся в рабочее время. Данные используются только для связи по заявке.</p>
+            <p className="text-sm leading-5 text-muted">Свяжемся в рабочее время выбранным способом.</p>
           </div>
         </form>
       )}

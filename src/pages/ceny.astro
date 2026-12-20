@@ -6,11 +6,11 @@ import { breadcrumbSchema, serviceSchema } from '../lib/schema';
 ---
 
 <BaseLayout
-  title="Цены на чип-тюнинг и диагностику | DynoCore"
-  description="Ориентиры стоимости чип-тюнинга, диагностики ЭБУ и работ по EGR, DPF/FAP, AdBlue/SCR после проверки автомобиля."
+  title="Цены на чип-тюнинг и диагностику ЭБУ | DynoCore"
+  description="Цены DynoCore: предварительный расчет бесплатно, диагностика от 60 BYN, работы по EGR, DPF/FAP и AdBlue/SCR от 80 BYN. Итог зависит от ЭБУ и состояния авто."
   canonical="/ceny/"
   jsonLd={[
-    serviceSchema('Расчет цены чип-тюнинга', 'Ориентировочная стоимость и расчет работ по данным автомобиля.', '/ceny/'),
+    serviceSchema('Расчет цены чип-тюнинга', 'Предварительный расчет стоимости работ по данным автомобиля.', '/ceny/'),
     breadcrumbSchema([
       { name: 'Главная', path: '/' },
       { name: 'Цены', path: '/ceny/' }
@@ -22,7 +22,7 @@ import { breadcrumbSchema, serviceSchema } from '../lib/schema';
       <p class="eyebrow hero-rise">Стоимость</p>
       <h1 class="display hero-rise hero-rise--2 mt-5 max-w-4xl !text-[clamp(2.1rem,5.4vw,4rem)]">Цены зависят от ЭБУ, двигателя и состояния автомобиля</h1>
       <p class="lead hero-rise hero-rise--3 mt-6 max-w-3xl">
-        Мы даем предварительный расчет по данным авто, но не называем гарантированные цифры прироста до диагностики. Ниже - безопасные ориентиры без скрытых обещаний.
+        Предварительный расчет по данным авто бесплатный. Точную стоимость и возможный результат называем после диагностики, гарантированных цифр прироста не обещаем.
       </p>
     </div>
   </section>
@@ -38,7 +38,7 @@ import { breadcrumbSchema, serviceSchema } from '../lib/schema';
       ))}
     </div>
     <p class="mt-5 max-w-3xl text-sm leading-6 text-muted">
-      Цена может измениться после диагностики, если обнаружены неисправности или требуется дополнительный доступ к блоку управления.
+      На цену влияют ЭБУ и двигатель, доступ к блоку, объем проверки и найденные неисправности. После диагностики она может измениться.
     </p>
   </section>
   <LeadSection />

@@ -54,6 +54,7 @@ export const automotiveBusinessSchema = (): JsonLd => ({
     streetAddress: siteConfig.address
   },
   areaServed: ['Минск', 'Республика Беларусь'],
+  // TODO(content): hours mirror the placeholder in site.ts; confirm real working hours.
   openingHours: 'Mo-Sa 09:00-19:00'
 });
 

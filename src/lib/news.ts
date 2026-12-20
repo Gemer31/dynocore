@@ -23,17 +23,17 @@ const knownRussianTexts: Record<string, NewsText> = {
   'https://viezu.com/blog/dimsport-thegenius-joins-the-viezu-tuning-tool-range/': {
     title: 'Dimsport TheGenius вошел в линейку инструментов VIEZU',
     excerpt:
-      'Обзор диагностического и тюнингового оборудования TheGenius, которое расширяет варианты работы для мастерских и настройщиков.'
+      'Обзор диагностического и тюнингового оборудования TheGenius для мастерских и настройщиков.'
   },
   'https://viezu.com/blog/magic-motorsport-flex-faqs/': {
     title: 'Частые вопросы о Magic Motorsport FLEX',
     excerpt:
-      'Ответы на популярные вопросы о функциях FLEX, сценариях применения и работе с инструментом при настройке автомобилей.'
+      'Ответы на частые вопросы о функциях FLEX и работе с инструментом при настройке автомобилей.'
   },
   'https://viezu.com/blog/viezu-technical-academy-live-qa-tools-support-and-training-for-tuners/': {
     title: 'Вопросы и ответы VIEZU Technical Academy: инструменты, WinOLS и обучение',
     excerpt:
-      'Сессия VIEZU Technical Academy о выборе инструментов, поддержке настройщиков, обучении и развитии навыков работы с WinOLS.'
+      'Сессия VIEZU Technical Academy о выборе инструментов, поддержке настройщиков и обучении работе с WinOLS.'
   }
 };
 

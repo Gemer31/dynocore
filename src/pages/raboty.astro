@@ -2,11 +2,13 @@
 import LeadSection from '../components/sections/LeadSection.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { breadcrumbSchema } from '../lib/schema';
+
+// TODO(content): add real cases (car, initial diagnostics, logs/photos, result) once clients confirm publication.
 ---
 
 <BaseLayout
-  title="Работы и кейсы DynoCore | Без вымышленных результатов"
-  description="Раздел будущих реальных кейсов DynoCore. Шаблоны публикаций без fake-отзывов, рейтингов и неподтвержденных графиков."
+  title="Работы и кейсы DynoCore | Чип-тюнинг в Беларуси"
+  description="Здесь появятся реальные кейсы DynoCore: автомобиль, исходная диагностика, логи и результат. Публикуем только подтвержденные работы, без вымышленных отзывов."
   canonical="/raboty/"
   jsonLd={[
     breadcrumbSchema([
@@ -18,9 +20,9 @@ import { breadcrumbSchema } from '../lib/schema';
   <section class="pb-10 pt-10 md:pb-14 md:pt-16">
     <div class="container">
       <p class="eyebrow hero-rise">Кейсы</p>
-      <h1 class="display hero-rise hero-rise--2 mt-5 max-w-4xl !text-[clamp(2.1rem,5.4vw,4rem)]">Реальные работы появятся после подтвержденных проектов</h1>
+      <h1 class="display hero-rise hero-rise--2 mt-5 max-w-4xl !text-[clamp(2.1rem,5.4vw,4rem)]">Кейсы появятся после первых подтвержденных работ</h1>
       <p class="lead hero-rise hero-rise--3 mt-6 max-w-3xl">
-        Мы не публикуем вымышленные отзывы, рейтинги или графики до/после. Сейчас раздел содержит шаблоны того, как будут оформляться подтвержденные работы.
+        Каждый кейс будет описывать автомобиль, исходную диагностику и результат с логами или фото. Вымышленных отзывов и графиков «до/после» здесь не будет.
       </p>
     </div>
   </section>
@@ -29,9 +31,9 @@ import { breadcrumbSchema } from '../lib/schema';
     <div class="cells reveal md:grid-cols-3">
       {['Автомобиль и двигатель', 'Исходная диагностика', 'Подтвержденный результат'].map((item) => (
         <div class="cell">
-          <p class="eyebrow">Шаблон</p>
+          <p class="eyebrow">В кейсе</p>
           <h2 class="h-card mt-4">{item}</h2>
-          <p class="mt-3 text-sm leading-6 text-muted">Будет заполнено только реальными данными клиента, логами, фото или подтвержденной историей работ.</p>
+          <p class="mt-3 text-sm leading-6 text-muted">Только реальные данные: логи, фото, история работ.</p>
         </div>
       ))}
     </div>

@@ -20,16 +20,16 @@ It is a multi-page site, not a single landing page: each commercial intent ranks
 ## Audience
 
 - Owners of diesel and petrol cars lacking torque/response.
-- Owners of VAG, BMW, Mercedes, Audi, Skoda, Volvo, Toyota, Lexus, Ford, Renault, Peugeot/Citroen, Geely/Belgee, Haval, Chery.
+- Owners of VAG, BMW, Mercedes, Skoda, Volvo, Toyota, Lexus, Ford, Renault, Peugeot/Citroen, Geely/Belgee, Haval, Chery.
 - Commercial-vehicle owners.
 - Customers with EGR, DPF/FAP, AdBlue/SCR issues who need a correct scenario after diagnostics.
 - Users comparing price, safety, reviews and real results.
 
 ## SEO and Page Structure
 
-Principle: one keyword group — one unique landing page; no cannibalization between home, services, brands and cities.
+Principle: one keyword group — one unique landing page; no cannibalization between home, services and cities.
 
-Query clusters: chip tuning Belarus/Minsk, ECU flashing, diesel/petrol chip tuning, Stage 1/2 (handled inside the main service page), "удаление экологии" diagnostic cluster (EGR, DPF/FAP, AdBlue/SCR), pricing queries, brand queries.
+Query clusters: chip tuning Belarus/Minsk, ECU flashing, diesel/petrol chip tuning, Stage 1/2 (handled inside the main service page), "удаление экологии" diagnostic cluster (EGR, DPF/FAP, AdBlue/SCR), pricing queries.
 
 | URL | Source | Purpose |
 |---|---|---|
@@ -40,7 +40,6 @@ Query clusters: chip tuning Belarus/Minsk, ECU flashing, diesel/petrol chip tuni
 | `/diagnostika-egr/` | same | EGR diagnostics/solutions |
 | `/problemy-dpf-fap/` | same | DPF/FAP diagnostics/solutions |
 | `/diagnostika-adblue-scr/` | same | AdBlue/SCR diagnostics/solutions |
-| `/marki/[brand]/` | `data/brands.ts` | Brand pages (bmw, audi, volkswagen, mercedes) |
 | `/goroda/[city]/` | `data/cities.ts` | City pages (minsk) |
 | `/ceny/` | `data/prices.ts` | Prices |
 | `/raboty/` | `pages/raboty.astro` | Cases |
@@ -96,21 +95,21 @@ Content should explain: what chip tuning is, its benefits and limits, when it sh
 src/
   components/{forms,icons,sections,seo,ui}
   content/blog/*.mdx         content.config.ts (blog collection)
-  data/                      site, services, brands, cities, prices, newsSources
+  data/                      site, services, cities, prices, newsSources
   layouts/BaseLayout.astro   head, SEO meta, analytics, JSON-LD
   lib/                       analytics, forms (Zod schema), news, schema, seo
-  pages/                     index, [slug], marki/[brand], goroda/[city], blog/*, ceny, raboty, kontakty, robots.txt, api/lead
+  pages/                     index, [slug], goroda/[city], blog/*, ceny, raboty, kontakty, robots.txt, api/lead
   scripts/                   hero-map.ts (three.js, lazy), hero-map-shape.ts
   styles/global.css          global + home-hero-* styles
 public/                      logos, favicon, og-default.svg, news-fallback.svg
 ```
 
-Data-driven pages: services, brands and cities are generated from typed arrays in `src/data/`; new entries must have unique content (no copied text between brands; cities only where service is real). `LogoIntro.astro` exists but is not used on the home page.
+Data-driven pages: services and cities are generated from typed arrays in `src/data/`; new entries must have unique content (cities only where service is real). `LogoIntro.astro` exists but is not used on the home page.
 
 ## Data Model
 
 - `ServicePage` (`data/services.ts`): `slug`, SEO fields (`title`, `description`, `h1`), info blocks, system principle, FAQ (`FaqItem`), related links.
-- `BrandPage` (`data/brands.ts`) and `CityPage` (`data/cities.ts`): `slug`, `name`, SEO fields and unique content blocks.
+- `CityPage` (`data/cities.ts`): `slug`, `name`, SEO fields and unique content blocks.
 - `NewsSource` / `NewsItem` (`data/newsSources.ts`): `name`, `url` / `title`, `url`, `source`, `date`, `excerpt`, optional `image`.
 - Lead (`lib/forms.ts`, `leadSchema`): `brand`, `model`, `engine`, `year` (19xx/20xx), `goal`, `phone`, `messenger`, optional `vin`, `comment` (≤700), `consent` (must be `true`), honeypot `website`, `page`, `utm`.
 - Site config (`data/site.ts`): name, slogan, description, URL, locale, phone, email, address, working hours, messenger links, navigation. Current contact values are placeholders.

@@ -8,7 +8,7 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.getTim
 
 <BaseLayout
   title="Блог DynoCore | Чип-тюнинг, ЭБУ, EGR, DPF и AdBlue"
-  description="Экспертные материалы DynoCore о чип-тюнинге, диагностике ЭБУ и системах EGR, DPF/FAP, AdBlue/SCR."
+  description="Статьи DynoCore о чип-тюнинге, диагностике ЭБУ и системах EGR, DPF/FAP, AdBlue/SCR: как проходят работы, что проверять и чего не стоит обещать."
   canonical="/blog/"
   jsonLd={[
     breadcrumbSchema([
@@ -20,9 +20,9 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.getTim
   <section class="pb-12 pt-10 md:pb-20 md:pt-16">
     <div class="container">
       <p class="eyebrow hero-rise">Блог</p>
-      <h1 class="display hero-rise hero-rise--2 mt-5 max-w-4xl !text-[clamp(2.1rem,5.4vw,4rem)]">Экспертные материалы DynoCore</h1>
+      <h1 class="display hero-rise hero-rise--2 mt-5 max-w-4xl !text-[clamp(2.1rem,5.4vw,4rem)]">Блог о чип-тюнинге и диагностике ЭБУ</h1>
       <p class="lead hero-rise hero-rise--3 mt-6 max-w-3xl">
-        Собственный контент о диагностике, прошивке ЭБУ и ограничениях. RSS-новости остаются только внешними превью и не заменяют блог.
+        Как проходит чип-тюнинг, что проверять перед прошивкой и как подходить к ошибкам EGR, DPF/FAP и AdBlue/SCR.
       </p>
       <div class="cells hero-rise hero-rise--3 mt-10 md:grid-cols-2">
         {posts.map((post) => (

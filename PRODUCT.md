@@ -20,7 +20,7 @@ Visitors arrive from search, evaluate trust and price, then submit a lead (brand
 
 ## Capabilities and Constraints
 - Astro 5 static pages, `@astrojs/node` standalone for `/api/lead`; React islands only for the form; Tailwind 3.
-- Data-driven service, brand and city pages with unique content per entry; no cannibalization between pages.
+- Data-driven service and city pages with unique content per entry; no cannibalization between pages.
 - Emissions-system (EGR, DPF/FAP, AdBlue/SCR) pages: diagnostics first, priority on working factory systems, no "removal at any cost".
 - Never promise inspection passing, guaranteed figures/timings, or identical results for all cars. Home hero has no gain figures, prices, timings or specific car models.
 - Reviews, cases, ratings and before/after charts must be real; no fabricated `AggregateRating`.

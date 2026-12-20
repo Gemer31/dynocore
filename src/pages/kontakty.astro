@@ -4,11 +4,13 @@ import { MessengerIcon } from '../components/icons/MessengerIcon';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig } from '../data/site';
 import { breadcrumbSchema } from '../lib/schema';
+
+// TODO(content): add real УНП, service address, working hours, map and real service photo (current image is a stock placeholder).
 ---
 
 <BaseLayout
-  title="Контакты DynoCore | Чип-тюнинг в Беларуси"
-  description="Контакты DynoCore: расчет чип-тюнинга, диагностика ЭБУ и вопросы EGR, DPF/FAP, AdBlue/SCR после проверки."
+  title="Контакты DynoCore | Чип-тюнинг и диагностика ЭБУ"
+  description="Телефон, email и мессенджеры DynoCore. Пришлите марку, модель, двигатель и год: рассчитаем чип-тюнинг или назначим диагностику ЭБУ. Приложите коды ошибок."
   canonical="/kontakty/"
   jsonLd={[
     breadcrumbSchema([
@@ -21,9 +23,9 @@ import { breadcrumbSchema } from '../lib/schema';
     <div class="container grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:gap-14">
       <div>
         <p class="eyebrow hero-rise">Контакты</p>
-        <h1 class="display hero-rise hero-rise--2 mt-5 !text-[clamp(2.1rem,5.4vw,4rem)]">Свяжитесь для расчета по вашему автомобилю</h1>
+        <h1 class="display hero-rise hero-rise--2 mt-5 !text-[clamp(2.1rem,5.4vw,4rem)]">Контакты DynoCore</h1>
         <p class="lead hero-rise hero-rise--3 mt-6">
-          Отправьте марку, модель, двигатель, год и цель обращения. Для EGR, DPF/FAP и AdBlue/SCR полезны коды ошибок и фото сообщений на панели.
+          Напишите марку, модель, двигатель, год и цель обращения. При ошибках EGR, DPF/FAP или AdBlue/SCR добавьте коды ошибок и фото сообщений на панели.
         </p>
       </div>
       <div class="panel panel--ticks hero-rise hero-rise--2 self-start p-6">
@@ -61,16 +63,16 @@ import { breadcrumbSchema } from '../lib/schema';
       />
       <div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-ink/10" aria-hidden="true"></div>
       <div class="absolute inset-x-6 bottom-6 max-w-xl md:inset-x-8 md:bottom-8">
-        <p class="eyebrow">Мастерская / диагностика / запись</p>
-        <h2 class="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">Начинаем с данных авто и технической проверки</h2>
-        <p class="mt-3 text-sm leading-6 text-muted">Перед прошивкой уточняем двигатель, состояние систем и цель владельца, чтобы подобрать корректный сценарий.</p>
+        <p class="eyebrow">Запись и диагностика</p>
+        <h2 class="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">Что будет после вашего сообщения</h2>
+        <p class="mt-3 text-sm leading-6 text-muted">Мы уточним данные автомобиля и цель обращения, затем договоримся о диагностике.</p>
       </div>
     </div>
   </section>
 
   <section class="container pb-12">
     <div class="panel reveal p-6 text-sm leading-6 text-muted">
-      Карта и точный NAP-блок будут подключены после подтверждения адреса сервиса, УНП и режима работы. Пока страница не использует неподтвержденные бизнес-данные.
+      Адрес сервиса, УНП, режим работы и карта появятся здесь после подтверждения данных.
     </div>
   </section>
   <LeadSection />

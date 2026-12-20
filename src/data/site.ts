@@ -2,7 +2,7 @@ export const siteConfig = {
   name: 'DynoCore',
   slogan: 'Точная настройка мощности. Без лишнего риска.',
   description:
-    'Чип-тюнинг, диагностика и инженерная калибровка ЭБУ в Беларуси с резервной копией заводской программы.',
+    'Чип-тюнинг и диагностика ЭБУ в Беларуси. Калибровка под автомобиль, резервная копия заводской прошивки.',
   url: import.meta.env.SITE_URL ?? 'https://dynocore.by',
   locale: 'ru_BY',
   // TODO: placeholder number, replace with the real phone before launch.

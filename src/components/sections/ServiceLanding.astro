@@ -26,7 +26,7 @@ const detailBlocks = [
       <h1 class="display hero-rise hero-rise--2 mt-5 !text-[clamp(2.1rem,5.4vw,4rem)]">{page.h1}</h1>
       <p class="lead hero-rise hero-rise--3 mt-6 max-w-2xl">{page.intro}</p>
       <div class="hero-rise hero-rise--3 mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href="#lead-form" class="btn btn--primary focus-ring" data-analytics-event="lead_cta_click" data-analytics-label={`service_${page.slug}`}>{page.cta}</a>
+        <a href="#lead-form" class="btn btn--primary focus-ring" data-analytics-event="lead_cta_click" data-analytics-label={`service_${page.slug}`}>Связаться</a>
         <a href="/ceny/" class="btn btn--ghost focus-ring">Цены и расчет</a>
       </div>
     </div>
@@ -90,7 +90,7 @@ const detailBlocks = [
 {systemPrinciple && (
   <section class="section">
     <div class="container">
-      <p class="eyebrow reveal">Принцип работы системы</p>
+      <p class="eyebrow reveal">Как работает система</p>
       <div class="mt-5 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16">
         <div class="reveal">
           <h2 class="h-section">{systemPrinciple.title}</h2>
@@ -114,7 +114,7 @@ const detailBlocks = [
     <div class="container grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
       {page.outcomes && (
         <div class="reveal">
-          <p class="eyebrow">Что получит клиент</p>
+          <p class="eyebrow">Что вы получите</p>
           <h2 class="h-section mt-4">{page.outcomes.title}</h2>
           <p class="mt-4 text-[0.9375rem] leading-7 text-muted">{page.outcomes.description}</p>
           {page.outcomes.items && (
@@ -131,7 +131,7 @@ const detailBlocks = [
       )}
       {page.symptoms && (
         <aside class="panel reveal self-start p-6" style="--i:1">
-          <p class="eyebrow">Когда это нужно делать</p>
+          <p class="eyebrow">Когда обращаться</p>
           <h2 class="mt-4 text-2xl font-semibold leading-tight tracking-tight">{page.symptoms.title}</h2>
           <p class="mt-4 text-[0.9375rem] leading-7 text-muted">{page.symptoms.description}</p>
           {page.symptoms.items && (
@@ -151,8 +151,8 @@ const detailBlocks = [
   <section class="section section--tint">
     <div class="container grid gap-8 lg:grid-cols-2 lg:gap-16">
       <div class="reveal">
-        <p class="eyebrow">Подход DynoCore</p>
-        <h2 class="h-section mt-4">Настройка начинается с состояния автомобиля</h2>
+        <p class="eyebrow">Что учитываем</p>
+        <h2 class="h-section mt-4">От чего зависит результат</h2>
       </div>
       <div class="cells reveal" style="--i:1">
         {page.benefits.map((item) => (
@@ -166,7 +166,7 @@ const detailBlocks = [
 {page.caution && (
   <section class="container py-8">
     <div class="reveal rounded border border-gold/30 border-l-[3px] bg-gold/[0.06] p-5 text-sm leading-7 text-text md:p-6">
-      <strong class="text-gold">Важное ограничение:</strong> {page.caution}
+      <strong class="text-gold">Ограничение:</strong> {page.caution}
     </div>
   </section>
 )}
@@ -200,7 +200,7 @@ const detailBlocks = [
   <div class="container">
     <div class="section-head reveal">
       <div>
-        <p class="eyebrow">Процесс</p>
+        <p class="eyebrow">Этапы</p>
         <h2 class="h-section mt-4">Как проходит работа</h2>
       </div>
     </div>
@@ -217,7 +217,7 @@ const detailBlocks = [
 
 <section class="border-t border-white/10 py-8">
   <div class="container reveal grid gap-4 md:grid-cols-[auto_1fr] md:items-center md:gap-8">
-    <p class="eyebrow">Связанные страницы</p>
+    <p class="eyebrow">Смотрите также</p>
     <div class="flex flex-wrap gap-2">
       {page.related.map((item) => (
         <a class="btn btn--ghost btn--sm focus-ring" href={item.href}>{item.label}</a>
