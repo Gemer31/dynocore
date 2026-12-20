@@ -683,43 +683,6 @@ p {
     animation-delay: 160ms;
   }
 
-  .dyno__grid path {
-    fill: none;
-    stroke: rgba(229, 231, 235, 0.07);
-    stroke-width: 1;
-  }
-
-  .dyno__axis {
-    fill: var(--muted);
-    font-family: 'Plex Mono', 'Plex Mono Fallback', ui-monospace, monospace;
-    font-size: 11px;
-  }
-
-  .dyno__stock,
-  .dyno__tuned {
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-  }
-
-  .dyno__stock {
-    stroke: rgba(203, 213, 225, 0.5);
-    stroke-width: 2;
-    animation: draw 1.4s 0.3s var(--ease-in-out) forwards;
-  }
-
-  .dyno__tuned {
-    stroke-width: 2.5;
-    animation: draw 1.6s 0.6s var(--ease-in-out) forwards;
-  }
-
-  .dyno__area {
-    opacity: 0;
-    animation: fade-in 800ms 1.6s ease-out forwards;
-  }
-
   /* ---------- Article ---------- */
   .prose {
     font-size: 1.0625rem;
@@ -790,22 +753,10 @@ p {
   }
 }
 
-@keyframes fade-in {
-  to {
-    opacity: 1;
-  }
-}
-
 @keyframes fade-down {
   from {
     opacity: 0;
     transform: translateY(-4px);
-  }
-}
-
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
   }
 }
 

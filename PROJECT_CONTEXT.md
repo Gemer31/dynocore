@@ -14,8 +14,8 @@ It is a multi-page site, not a single landing page: each commercial intent ranks
 - Offer: ECU tuning with diagnostics, tuning-potential assessment and a stock-file backup.
 - Tone: professional, confident, technological, understandable for non-experts. No garage kitsch (flames, checkered flags), no unverifiable promises ("safe for any car", "guaranteed fuel savings").
 - Home hero copy constraints: no gain figures (%, hp, Nm), no prices or timings, no specific car brands/models, no guaranteed results. Use abstract wording (diagnostics, response, torque delivery, parameter control, ECU calibration, backup).
-- Visual style: dark, premium, engineering-lab look. Palette (Tailwind tokens): `ink #080B10`, `graphite #111827`, `steel #1E3A5F`, `blue #2F80ED` (main accent), `gold #C8A96A`, `text #E5E7EB`, `muted #9CA3AF`, `success #22C55E`. Fonts: Manrope/Inter (sans), IBM Plex Mono (technical figures). Animations are CSS/SVG only and respect `prefers-reduced-motion`.
-- Home hero (`HomeHero.astro`, "Dyno Command Center"): Astro-only component; a muted decorative before/after SVG chart sits behind the text (`aria-hidden`); CTAs "Обсудить настройку" and "Как проходит настройка"; trust chips.
+- Visual style: dark, premium, engineering-lab look. Palette (Tailwind tokens): `ink #080B10`, `graphite #111827`, `steel #1E3A5F`, `blue #2F80ED` (main accent), `gold #C8A96A`, `text #E5E7EB`, `muted #9CA3AF`, `success #22C55E`. Fonts: Manrope/Inter (sans), IBM Plex Mono (technical figures). Animations are CSS/SVG, plus one lazy-loaded Three.js hero island; all respect `prefers-reduced-motion`.
+- Home hero (`HomeHero.astro`): h1, lead, CTAs "Рассчитать для моего авто" (`data-hero-map-cta`) and "Как проходит настройка", trust chips. On the right is a borderless decorative Three.js calibration map island (`HeroCalibrationMap.astro` + `src/scripts/hero-map.ts`): `three` is a lazy chunk loaded when the hero is visible and the browser is idle; rendering pauses offscreen/in a hidden tab; `prefers-reduced-motion` gives a static frame; inline SVG fallback if WebGL is unavailable; `aria-hidden`, no figures. CTA hover/focus switches the map to its taller "calibrated" state.
 
 ## Audience
 
@@ -86,6 +86,7 @@ Content should explain: what chip tuning is, its benefits and limits, when it sh
 - Astro 5 (`output: 'static'` with `@astrojs/node` in `standalone` mode), TypeScript, Tailwind CSS 3 (`@astrojs/tailwind`, `applyBaseStyles: false`).
 - Content: Astro Content Collections (`blog`, MDX via `@astrojs/mdx`). Schema: `title`, `description`, `pubDate`, optional `updatedDate`, `author` (default "DynoCore"), `tags`.
 - React 19 islands only for interactivity (`LeadForm.tsx`, `MessengerIcon.tsx`).
+- Three.js (`three`) only for the lazy-loaded home hero map (`src/scripts/hero-map.ts`).
 - Validation: Zod 4. RSS: `rss-parser`. SEO: `@astrojs/sitemap`.
 - Only `/api/lead` is server-rendered (`prerender = false`); all other pages are prerendered.
 
@@ -99,6 +100,7 @@ src/
   layouts/BaseLayout.astro   head, SEO meta, analytics, JSON-LD
   lib/                       analytics, forms (Zod schema), news, schema, seo
   pages/                     index, [slug], marki/[brand], goroda/[city], blog/*, ceny, raboty, kontakty, robots.txt, api/lead
+  scripts/                   hero-map.ts (three.js, lazy), hero-map-shape.ts
   styles/global.css          global + home-hero-* styles
 public/                      logos, favicon, og-default.svg, news-fallback.svg
 ```

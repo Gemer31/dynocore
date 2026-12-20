@@ -1,4 +1,6 @@
 ---
+import HeroCalibrationMap from './HeroCalibrationMap.astro';
+
 const trustItems = ['Диагностика перед работой', 'Резервная копия ЭБУ', 'Калибровка по логам'];
 
 const tickerItems = [
@@ -18,57 +20,14 @@ const tickerItems = [
         Чип-тюнинг и диагностика ЭБУ (блока управления двигателем) в Беларуси: сначала диагностика и резервная копия заводской прошивки
       </p>
       <div class="hero-rise hero-rise--3 mt-8 flex flex-col gap-3 sm:flex-row">
-        <a class="btn btn--primary focus-ring" href="#lead-form" data-analytics-event="lead_cta_click" data-analytics-label="home_hero_calculate">
+        <a class="btn btn--primary focus-ring" href="#lead-form" data-analytics-event="lead_cta_click" data-analytics-label="home_hero_calculate" data-hero-map-cta>
           Рассчитать для моего авто
         </a>
         <a class="btn btn--ghost focus-ring" href="/chip-tyuning/">Как проходит настройка</a>
       </div>
     </div>
 
-    <figure class="panel panel--ticks hero-rise hero-rise--2 m-0 p-3 sm:p-5">
-      <svg class="dyno block h-auto w-full" viewBox="0 0 560 340" role="img" aria-labelledby="dyno-title dyno-desc" focusable="false">
-        <title id="dyno-title">Схема динамометрического графика</title>
-        <desc id="dyno-desc">Иллюстрация: кривая мощности после калибровки идет выше заводской. Не является результатом замера.</desc>
-        <defs>
-          <linearGradient id="dynoTuned" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0%" stop-color="#2F80ED" />
-            <stop offset="75%" stop-color="#7DB3F5" />
-            <stop offset="100%" stop-color="#C8A96A" />
-          </linearGradient>
-          <linearGradient id="dynoArea" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stop-color="#2F80ED" stop-opacity="0.28" />
-            <stop offset="100%" stop-color="#2F80ED" stop-opacity="0" />
-          </linearGradient>
-        </defs>
-
-        <g class="dyno__grid">
-          <path d="M52 24H548M52 84H548M52 144H548M52 204H548M52 264H548" />
-          <path d="M52 24V264M151 24V264M250 24V264M349 24V264M448 24V264M548 24V264" />
-        </g>
-
-        <g class="dyno__axis" text-anchor="middle">
-          <text x="52" y="286">2000</text>
-          <text x="151" y="286">3000</text>
-          <text x="250" y="286">4000</text>
-          <text x="349" y="286">5000</text>
-          <text x="448" y="286">6000</text>
-          <text x="548" y="286">7000</text>
-          <text x="300" y="312">об/мин</text>
-        </g>
-        <text class="dyno__axis" x="0" y="14">л.с. / Н·м</text>
-
-        <path class="dyno__area" d="M52 232 C130 214 180 160 250 128 S410 78 548 104 L548 150 C430 120 390 142 300 156 C210 170 150 220 52 252 Z" fill="url(#dynoArea)" />
-        <path class="dyno__stock" pathLength="1" d="M52 252 C150 220 210 170 300 156 S430 120 548 150" />
-        <path class="dyno__tuned" pathLength="1" stroke="url(#dynoTuned)" d="M52 232 C130 214 180 160 250 128 S410 78 548 104" />
-      </svg>
-      <figcaption class="mono mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-white/10 pt-3 text-xs text-muted">
-        <span class="inline-flex items-center gap-4">
-          <span class="inline-flex items-center gap-2"><span class="h-px w-5 bg-slate-300/60"></span>сток</span>
-          <span class="inline-flex items-center gap-2"><span class="h-px w-5 bg-blue"></span>после калибровки</span>
-        </span>
-        <span>схема, не замер</span>
-      </figcaption>
-    </figure>
+    <HeroCalibrationMap class="hero-rise hero-rise--2" />
   </div>
 
   <div class="container mt-10 md:mt-14">
